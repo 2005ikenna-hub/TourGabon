@@ -1246,6 +1246,172 @@ const _hotelPhotos = [
   ),
 ];
 
+const _pointeDenisPhotos = [
+  _SitePhoto(
+    'images/Pointe-Denis/Pointe-Denis1.jpg',
+    'Plage de sable fin et eaux calmes à Pointe-Denis.',
+  ),
+  _SitePhoto(
+    'images/Pointe-Denis/Pointe-Denis2.jpg',
+    'Vue sur le littoral et la végétation côtière de Pointe-Denis.',
+  ),
+  _SitePhoto(
+    'images/Pointe-Denis/Pointe-Denis3.jpg',
+    'Espace de détente bordé de cocotiers face à l’océan.',
+  ),
+  _SitePhoto(
+    'images/Pointe-Denis/Pointe-Denis4.jpg',
+    'Bateaux et traversée maritime vers la presqu’île de Pointe-Denis.',
+  ),
+  _SitePhoto(
+    'images/Pointe-Denis/Pointe-Denis5.jpg',
+    'Panorama de la plage et du paysage marin à Pointe-Denis.',
+  ),
+];
+
+const _lambarenePhotos = [
+  _SitePhoto(
+    'images/Lambarene/Lambarene1.jpg',
+    'Vue sur le fleuve Ogooué traversant la ville de Lambaréné.',
+  ),
+  _SitePhoto(
+    'images/Lambarene/Lambarene2.jpg',
+    'Bâtiments historiques et rives verdoyantes de Lambaréné.',
+  ),
+  _SitePhoto(
+    'images/Lambarene/Lambarene3.jpg',
+    'Le célèbre hôpital Albert Schweitzer entouré de nature.',
+  ),
+  _SitePhoto(
+    'images/Lambarene/Lambarene4.jpg',
+    'Pirogues et activités fluviales sur l’Ogooué à Lambaréné.',
+  ),
+  _SitePhoto(
+    'images/Lambarene/Lambarene5.jpg',
+    'Paysage des lacs et canaux environnants de la région de Lambaréné.',
+  ),
+  _SitePhoto(
+    'images/Lambarene/Lambarene6.jpg',
+    'Panorama de la ville et du fleuve au coucher du soleil.',
+  ),
+];
+
+const _portGentilPhotos = [
+  _SitePhoto(
+    'images/Port-Gentil/Port-Gentil1.jpg',
+    'Vue sur le port et le front de mer de Port-Gentil.',
+  ),
+  _SitePhoto(
+    'images/Port-Gentil/Port-Gentil2.jpg',
+    'Avenue principale et animation urbaine à Port-Gentil.',
+  ),
+  _SitePhoto(
+    'images/Port-Gentil/Port-Gentil3.jpg',
+    'Plages océaniques et espaces côtiers de Port-Gentil.',
+  ),
+  _SitePhoto(
+    'images/Port-Gentil/Port-Gentil4.jpg',
+    'Infrastructures maritimes et industrielles de la capitale économique.',
+  ),
+  _SitePhoto(
+    'images/Port-Gentil/Port-Gentil5.jpg',
+    'Espaces de loisirs et jardins en bord de mer.',
+  ),
+  _SitePhoto(
+    'images/Port-Gentil/Port-Gentil6.jpg',
+    'Vue aérienne de la presqu’île de Cap Lopez près de Port-Gentil.',
+  ),
+];
+
+const _francevillePhotos = [
+  _SitePhoto(
+    'images/Franceville/Franceville1.jpg',
+    'Vue sur le relief verdoyant et les collines de Franceville.',
+  ),
+  _SitePhoto(
+    'images/Franceville/Frnaceville2.jpg',
+    'Centre-ville et avenues de Franceville dans le Haut-Ogooué.',
+  ),
+  _SitePhoto(
+    'images/Franceville/Franceville3.jpg',
+    'Paysage des plateaux Batéké environnants à Franceville.',
+  ),
+  _SitePhoto(
+    'images/Franceville/Franceville4.jpg',
+    'Espaces naturels et chutes d’eau à proximité de Franceville.',
+  ),
+  _SitePhoto(
+    'images/Franceville/Franceville5.jpg',
+    'Marchés locaux et vie quotidienne à Franceville.',
+  ),
+  _SitePhoto(
+    'images/Franceville/Franceville6.jpg',
+    'Panorama de la région de Franceville au cœur du Haut-Ogooué.',
+  ),
+];
+
+const _oyemPhotos = [
+  _SitePhoto(
+    'images/Oyem/Oyem1.jpg',
+    'Vue générale du centre-ville d’Oyem dans le Woleu-Ntem.',
+  ),
+  _SitePhoto(
+    'images/Oyem/Oyem2.jpg',
+    'Place principale et bâtiments administratifs d’Oyem.',
+  ),
+  _SitePhoto(
+    'images/Oyem/Oyem3.jpg',
+    'Marché animé et artisanat local de la province du Nord.',
+  ),
+  _SitePhoto(
+    'images/Oyem/Oyem4.jpg',
+    'Collines et forêts équatoriales entourant la ville d’Oyem.',
+  ),
+  _SitePhoto(
+    'images/Oyem/Oyem5.jpg',
+    'Paysage urbain et verdure de la ville d’Oyem.',
+  ),
+];
+
+const _pongaraPhotos = [
+  _SitePhoto(
+    'images/parc national de pongara/Pongara1.jpg',
+    'La forêt littorale et la végétation côtière du parc national de Pongara.',
+  ),
+  _SitePhoto(
+    'images/parc national de pongara/Pongara2.jpg',
+    'Les mangroves sauvages bordant l’estuaire du Komo.',
+  ),
+  _SitePhoto(
+    'images/parc national de pongara/Pongara3.jpg',
+    'Plage sauvage de Pongara, site majeur de ponte des tortues luth.',
+  ),
+  _SitePhoto(
+    'images/parc national de pongara/Pongara4.jpg',
+    'Vue aérienne de l’embouchure et de la mangrove protégée.',
+  ),
+  _SitePhoto(
+    'images/parc national de pongara/Pongara5.jpg',
+    'Les sentiers et espaces naturels au cœur de la forêt côtière.',
+  ),
+  _SitePhoto(
+    'images/parc national de pongara/Pongara6.jpg',
+    'Paysage des plages et des eaux calmes de Pongara.',
+  ),
+  _SitePhoto(
+    'images/parc national de pongara/Pongara7.jpg',
+    'Forêt équatoriale bordant le littoral Atlantique.',
+  ),
+  _SitePhoto(
+    'images/parc national de pongara/Pongara8.jpg',
+    'Rencontre avec la faune et la flore caractéristiques de la région.',
+  ),
+  _SitePhoto(
+    'images/parc national de pongara/Pongara9.jpg',
+    'Coucher de soleil sur l’estuaire et le parc national de Pongara.',
+  ),
+];
+
 List<_SitePhoto> _photosFor(SiteTouristique site) {
   final name = site.nom.toLowerCase();
   if (name.contains('libreville')) return _librevillePhotos;
@@ -1253,9 +1419,21 @@ List<_SitePhoto> _photosFor(SiteTouristique site) {
   if (name.contains('hébergements au gabon')) return _hotelPhotos;
   if (name.contains('loango')) return _loangoPhotos;
   if (name.contains('lopé') || name.contains('lope')) return _lopePhotos;
+  if (name.contains('pongara')) return _pongaraPhotos;
   if (name.contains('cap esterias') || name.contains('cap estérias')) {
     return _capEsteriasPhotos;
   }
+  if (name.contains('pointe-denis') || name.contains('pointe denis')) {
+    return _pointeDenisPhotos;
+  }
+  if (name.contains('lambaréné') || name.contains('lambarene')) {
+    return _lambarenePhotos;
+  }
+  if (name.contains('port-gentil') || name.contains('port gentil')) {
+    return _portGentilPhotos;
+  }
+  if (name.contains('franceville')) return _francevillePhotos;
+  if (name.contains('oyem')) return _oyemPhotos;
   return const [];
 }
 

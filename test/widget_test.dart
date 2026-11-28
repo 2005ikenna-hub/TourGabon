@@ -302,6 +302,198 @@ void main() {
     );
   });
 
+  testWidgets('charge et fait défiler les photos de Pointe-Denis', (
+    WidgetTester tester,
+  ) async {
+    await ouvrirApplication(tester);
+
+    final siteCard = find.byKey(const ValueKey('site-card-2'));
+    await tester.scrollUntilVisible(
+      siteCard,
+      300,
+      scrollable: find
+          .descendant(
+            of: find.byKey(const ValueKey('discover-scroll')),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
+
+    expect(find.byKey(const ValueKey('site-photo-carousel-2')), findsOneWidget);
+    expect(
+      find.byWidgetPredicate(
+        (widget) =>
+            widget is Image &&
+            widget.image is AssetImage &&
+            (widget.image as AssetImage).assetName ==
+                'images/Pointe-Denis/Pointe-Denis1.jpg',
+      ),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('charge et fait défiler les photos de Lambaréné', (
+    WidgetTester tester,
+  ) async {
+    await ouvrirApplication(tester);
+
+    await tester.tap(find.text('Ville'));
+    await tester.pumpAndSettle();
+
+    final siteCard = find.byKey(const ValueKey('site-card-4'));
+    await tester.scrollUntilVisible(
+      siteCard,
+      300,
+      scrollable: find
+          .descendant(
+            of: find.byKey(const ValueKey('discover-scroll')),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
+
+    expect(find.byKey(const ValueKey('site-photo-carousel-4')), findsOneWidget);
+    expect(
+      find.byWidgetPredicate(
+        (widget) =>
+            widget is Image &&
+            widget.image is AssetImage &&
+            (widget.image as AssetImage).assetName ==
+                'images/Lambarene/Lambarene1.jpg',
+      ),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('charge et fait défiler les photos de Port-Gentil', (
+    WidgetTester tester,
+  ) async {
+    await ouvrirApplication(tester);
+
+    await tester.tap(find.text('Ville'));
+    await tester.pumpAndSettle();
+
+    final siteCard = find.byKey(const ValueKey('site-card-8'));
+    await tester.scrollUntilVisible(
+      siteCard,
+      300,
+      scrollable: find
+          .descendant(
+            of: find.byKey(const ValueKey('discover-scroll')),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
+
+    expect(find.byKey(const ValueKey('site-photo-carousel-8')), findsOneWidget);
+    expect(
+      find.byWidgetPredicate(
+        (widget) =>
+            widget is Image &&
+            widget.image is AssetImage &&
+            (widget.image as AssetImage).assetName ==
+                'images/Port-Gentil/Port-Gentil1.jpg',
+      ),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('charge et fait défiler les photos de Franceville', (
+    WidgetTester tester,
+  ) async {
+    await ouvrirApplication(tester);
+
+    await tester.tap(find.text('Ville'));
+    await tester.pumpAndSettle();
+
+    final siteCard = find.byKey(const ValueKey('site-card-9'));
+    await tester.scrollUntilVisible(
+      siteCard,
+      300,
+      scrollable: find
+          .descendant(
+            of: find.byKey(const ValueKey('discover-scroll')),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
+
+    expect(find.byKey(const ValueKey('site-photo-carousel-9')), findsOneWidget);
+    expect(
+      find.byWidgetPredicate(
+        (widget) =>
+            widget is Image &&
+            widget.image is AssetImage &&
+            (widget.image as AssetImage).assetName ==
+                'images/Franceville/Franceville1.jpg',
+      ),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('charge et fait défiler les photos d’Oyem', (
+    WidgetTester tester,
+  ) async {
+    await ouvrirApplication(tester);
+
+    await tester.tap(find.text('Ville'));
+    await tester.pumpAndSettle();
+
+    final siteCard = find.byKey(const ValueKey('site-card-10'));
+    await tester.scrollUntilVisible(
+      siteCard,
+      300,
+      scrollable: find
+          .descendant(
+            of: find.byKey(const ValueKey('discover-scroll')),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
+
+    expect(find.byKey(const ValueKey('site-photo-carousel-10')), findsOneWidget);
+    expect(
+      find.byWidgetPredicate(
+        (widget) =>
+            widget is Image &&
+            widget.image is AssetImage &&
+            (widget.image as AssetImage).assetName ==
+                'images/Oyem/Oyem1.jpg',
+      ),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('charge et fait défiler les photos du parc national de Pongara', (
+    WidgetTester tester,
+  ) async {
+    await ouvrirApplication(tester);
+
+    final siteCard = find.byKey(const ValueKey('site-card-5'));
+    await tester.scrollUntilVisible(
+      siteCard,
+      300,
+      scrollable: find
+          .descendant(
+            of: find.byKey(const ValueKey('discover-scroll')),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
+
+    expect(find.byKey(const ValueKey('site-photo-carousel-5')), findsOneWidget);
+    expect(
+      find.byWidgetPredicate(
+        (widget) =>
+            widget is Image &&
+            widget.image is AssetImage &&
+            (widget.image as AssetImage).assetName ==
+                'images/parc national de pongara/Pongara1.jpg',
+      ),
+      findsOneWidget,
+    );
+  });
+
   testWidgets('ouvre la fiche du lieu sélectionné', (
     WidgetTester tester,
   ) async {

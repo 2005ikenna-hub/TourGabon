@@ -72,6 +72,13 @@ flutter:
     - images/culture/
     - images/hotels/
     - images/libreville/
+    - images/Franceville/
+    - images/Lambarene/
+    - images/Oyem/
+    - images/Pointe-Denis/
+    - images/Port-Gentil/
+    - images/Parc national de la lope/
+    - images/parc national de pongara/
     - videos/lope.mp4
 
   # To add assets to your application, add an assets section, like this:
