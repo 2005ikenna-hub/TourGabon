@@ -5,6 +5,7 @@ import '../controllers/auth_controller.dart';
 import '../controllers/site_controller.dart';
 import '../models/repositories/site_catalog.dart';
 import 'discover_view.dart';
+import 'register_view.dart';
 
 class LoginView extends StatefulWidget {
   const LoginView({super.key, required this.siteCatalog, this.authController});
@@ -39,6 +40,7 @@ class _LoginViewState extends State<LoginView> {
         MaterialPageRoute<void>(
           builder: (_) => DiscoverView(
             controller: SiteController(widget.siteCatalog, langue: _auth.langue),
+            authController: _auth,
           ),
         ),
       );
@@ -52,9 +54,13 @@ class _LoginViewState extends State<LoginView> {
   }
 
   void _handleGuest() {
+    _auth.deconnecter();
     Navigator.of(context).pushReplacement(
       MaterialPageRoute<void>(
-        builder: (_) => DiscoverView(controller: SiteController(widget.siteCatalog)),
+        builder: (_) => DiscoverView(
+          controller: SiteController(widget.siteCatalog),
+          authController: _auth,
+        ),
       ),
     );
   }
@@ -255,6 +261,29 @@ class _LoginViewState extends State<LoginView> {
                                     ),
                             ),
                             const SizedBox(height: 12),
+                            TextButton(
+                              onPressed: () {
+                                Navigator.of(context).pushReplacement(
+                                  MaterialPageRoute<void>(
+                                    builder: (_) => RegisterView(
+                                      siteCatalog: widget.siteCatalog,
+                                      authController: _auth,
+                                    ),
+                                  ),
+                                );
+                              },
+                              style: TextButton.styleFrom(
+                                foregroundColor: _gabonGreen,
+                              ),
+                              child: const Text(
+                                'Pas encore de compte ? S’inscrire',
+                                style: TextStyle(
+                                  fontWeight: FontWeight.w700,
+                                  fontSize: 14,
+                                ),
+                              ),
+                            ),
+                            const SizedBox(height: 4),
                             TextButton(
                               onPressed: _handleGuest,
                               style: TextButton.styleFrom(

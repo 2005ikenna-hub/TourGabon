@@ -1,6 +1,6 @@
 const bcrypt = require('bcryptjs');
 const db = require('../config/xmlforge');
-const { str } = db.sql;
+const { str, int } = db.sql;
 const { signToken } = require('../middleware/auth');
 
 const TYPES_PUBLICS = ['Local', 'Étranger'];
@@ -50,6 +50,37 @@ exports.connecterUtilisateur = async (req, res) => {
       return res.status(401).json({ success: false, message: 'Email ou mot de passe incorrect' });
     }
     res.status(200).json({ success: true, message: 'Connexion réussie', token: signToken(user), user: profil(user) });
+  } catch (error) {
+    res.status(500).json({ success: false, error: error.message });
+  }
+};
+
+exports.obtenirProfil = async (req, res) => {
+  try {
+    const rows = await db.rows(`SELECT * FROM Utilisateurs WHERE id_utilisateur = ${int(req.user.id)} LIMIT 1`);
+    const user = rows[0];
+    if (!user) {
+      return res.status(404).json({ success: false, message: 'Utilisateur non trouvé' });
+    }
+    res.status(200).json({ success: true, user: profil(user) });
+  } catch (error) {
+    res.status(500).json({ success: false, error: error.message });
+  }
+};
+
+exports.modifierProfil = async (req, res) => {
+  try {
+    const { nom, langue_preference } = req.body;
+    if (!nom || !String(nom).trim()) {
+      return res.status(400).json({ success: false, message: 'Le nom est requis' });
+    }
+    const langue = LANGUES.includes(langue_preference) ? langue_preference : 'fr';
+    await db.query(
+      `UPDATE Utilisateurs SET nom = ${str(String(nom).trim())}, langue_preference = ${str(langue)} WHERE id_utilisateur = ${int(req.user.id)}`
+    );
+    const rows = await db.rows(`SELECT * FROM Utilisateurs WHERE id_utilisateur = ${int(req.user.id)} LIMIT 1`);
+    const updatedUser = rows[0];
+    res.status(200).json({ success: true, message: 'Profil mis à jour', user: profil(updatedUser) });
   } catch (error) {
     res.status(500).json({ success: false, error: error.message });
   }

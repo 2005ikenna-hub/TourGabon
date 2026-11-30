@@ -4,9 +4,11 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:video_player/video_player.dart';
 
+import '../controllers/auth_controller.dart';
 import '../controllers/site_controller.dart';
 import '../models/site_touristique.dart';
 import 'gabon_map_view.dart';
+import 'profile_view.dart';
 
 const _forest = Color(0xFF145C43);
 const _ocean = Color(0xFF167F9C);
@@ -16,9 +18,14 @@ const _muted = Color(0xFF77847B);
 const _canvas = Color(0xFFF7F8F3);
 
 class DiscoverView extends StatefulWidget {
-  const DiscoverView({super.key, required this.controller});
+  const DiscoverView({
+    super.key,
+    required this.controller,
+    this.authController,
+  });
 
   final SiteController controller;
+  final AuthController? authController;
 
   @override
   State<DiscoverView> createState() => _DiscoverViewState();
@@ -245,6 +252,35 @@ class _DiscoverViewState extends State<DiscoverView> {
                           icon: const Icon(
                             Icons.refresh_rounded,
                             color: _ocean,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Material(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(15),
+                        child: IconButton(
+                          key: const ValueKey('user-profile-button'),
+                          tooltip: widget.authController?.estConnecte == true
+                              ? 'Mon profil (${widget.authController!.utilisateur!.nom})'
+                              : 'Profil / Connexion',
+                          onPressed: () async {
+                            final auth = widget.authController ?? AuthController();
+                            await Navigator.of(context).push(
+                              MaterialPageRoute<void>(
+                                builder: (_) => ProfileView(
+                                  authController: auth,
+                                  siteCatalog: widget.controller.catalog,
+                                ),
+                              ),
+                            );
+                            if (mounted) setState(() {});
+                          },
+                          icon: Icon(
+                            widget.authController?.estConnecte == true
+                                ? Icons.account_circle_rounded
+                                : Icons.account_circle_outlined,
+                            color: _forest,
                           ),
                         ),
                       ),

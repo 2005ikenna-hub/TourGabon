@@ -535,4 +535,63 @@ void main() {
     expect(find.text('Itinéraire vers Loango'), findsOneWidget);
     expect(find.text('© OpenStreetMap contributors'), findsOneWidget);
   });
+
+  testWidgets('navigue entre la connexion et l’inscription', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(const MyApp(startWithLogin: true));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Connexion'), findsOneWidget);
+    expect(find.text('Pas encore de compte ? S’inscrire'), findsOneWidget);
+
+    await tester.tap(find.text('Pas encore de compte ? S’inscrire'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('INSCRIPTION'), findsOneWidget);
+    expect(find.text('Nom complet'), findsOneWidget);
+    expect(find.text('Déjà un compte ? Se connecter'), findsOneWidget);
+  });
+
+  testWidgets('ouvre la page de profil utilisateur depuis le catalogue', (
+    WidgetTester tester,
+  ) async {
+    await ouvrirApplication(tester);
+
+    final profileBtn = find.byKey(const ValueKey('user-profile-button'));
+    expect(profileBtn, findsOneWidget);
+
+    await tester.tap(profileBtn);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Mon Profil Voyageur'), findsOneWidget);
+    expect(find.text('Vous naviguez en mode invité'), findsOneWidget);
+  });
+
+  testWidgets('maintient le compte utilisateur connecté après connexion', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(const MyApp(startWithLogin: true));
+    await tester.pumpAndSettle();
+
+    await tester.enterText(
+      find.byType(TextFormField).first,
+      'mc.mboumba@tourgabon.example',
+    );
+    await tester.enterText(
+      find.byType(TextFormField).at(1),
+      'motdepasse123',
+    );
+    await tester.tap(find.text('Se connecter'));
+    await tester.pumpAndSettle();
+
+    final profileBtn = find.byKey(const ValueKey('user-profile-button'));
+    expect(profileBtn, findsOneWidget);
+
+    await tester.tap(profileBtn);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Mon Profil Voyageur'), findsOneWidget);
+    expect(find.text('Vous naviguez en mode invité'), findsNothing);
+  });
 }

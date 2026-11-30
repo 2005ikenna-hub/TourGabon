@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:video_player_media_kit/video_player_media_kit.dart';
 
+import 'controllers/auth_controller.dart';
 import 'controllers/site_controller.dart';
 import 'models/repositories/demo_site_catalog.dart';
 import 'models/repositories/site_catalog.dart';
 import 'views/discover_view.dart';
+import 'views/login_view.dart';
 
 void main() {
   VideoPlayerMediaKit.ensureInitialized(
@@ -12,13 +14,20 @@ void main() {
     iOS: true,
     windows: true,
   );
-  runApp(const MyApp());
+  runApp(const MyApp(startWithLogin: true));
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({super.key, this.siteCatalog = const DemoSiteCatalog()});
+  const MyApp({
+    super.key,
+    this.siteCatalog = const DemoSiteCatalog(),
+    this.authController,
+    this.startWithLogin = false,
+  });
 
   final SiteCatalog siteCatalog;
+  final AuthController? authController;
+  final bool startWithLogin;
 
   @override
   Widget build(BuildContext context) {
@@ -27,6 +36,8 @@ class MyApp extends StatelessWidget {
     const sunlight = Color(0xFFF2B72C);
     const cream = Color(0xFFF8F8F3);
     const ink = Color(0xFF18352A);
+
+    final auth = authController ?? AuthController();
 
     return MaterialApp(
       title: 'TourGabon',
@@ -94,7 +105,15 @@ class MyApp extends StatelessWidget {
           foregroundColor: forest,
         ),
       ),
-      home: DiscoverView(controller: SiteController(siteCatalog)),
+      home: startWithLogin && !auth.estConnecte
+          ? LoginView(
+              siteCatalog: siteCatalog,
+              authController: auth,
+            )
+          : DiscoverView(
+              controller: SiteController(siteCatalog, langue: auth.langue),
+              authController: auth,
+            ),
     );
   }
 }
