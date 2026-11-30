@@ -6,6 +6,7 @@ import 'package:video_player/video_player.dart';
 
 import '../controllers/auth_controller.dart';
 import '../controllers/site_controller.dart';
+import '../models/repositories/avis_repository.dart';
 import '../models/repositories/evenement_repository.dart';
 import '../models/site_touristique.dart';
 import 'add_evenement_dialog.dart';
@@ -968,16 +969,99 @@ class SiteDetailView extends StatefulWidget {
 
 class _SiteDetailViewState extends State<SiteDetailView> {
   late bool _isFavorite;
+  List<Map<String, dynamic>> _avis = [];
+  bool _isLoadingAvis = true;
 
   @override
   void initState() {
     super.initState();
     _isFavorite = widget.isFavorite;
+    _chargerAvis();
+  }
+
+  Future<void> _chargerAvis() async {
+    setState(() => _isLoadingAvis = true);
+    try {
+      final list = await AvisRepository().obtenirAvisDuSite(widget.site.id);
+      if (!mounted) return;
+      setState(() {
+        _avis = list;
+        _isLoadingAvis = false;
+      });
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => _isLoadingAvis = false);
+    }
   }
 
   void _basculerFavori() {
     setState(() => _isFavorite = !_isFavorite);
     widget.onFavoritePressed();
+  }
+
+  void _ouvrirAjouterAvisDialog() {
+    int note = 5;
+    final commentaireController = TextEditingController();
+
+    showDialog(
+      context: context,
+      builder: (ctx) => StatefulBuilder(
+        builder: (context, setDialogState) => AlertDialog(
+          title: const Text('Laisser un avis', style: TextStyle(fontWeight: FontWeight.bold, color: _ink)),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text('Note (sur 5) :'),
+              const SizedBox(height: 8),
+              Row(
+                children: List.generate(5, (index) {
+                  final star = index + 1;
+                  return IconButton(
+                    icon: Icon(
+                      star <= note ? Icons.star_rounded : Icons.star_border_rounded,
+                      color: Colors.amber,
+                    ),
+                    onPressed: () => setDialogState(() => note = star),
+                  );
+                }),
+              ),
+              const SizedBox(height: 12),
+              TextField(
+                controller: commentaireController,
+                maxLines: 3,
+                decoration: const InputDecoration(
+                  labelText: 'Votre commentaire',
+                  border: OutlineInputBorder(),
+                ),
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(ctx).pop(),
+              child: const Text('Annuler'),
+            ),
+            FilledButton(
+              style: FilledButton.styleFrom(backgroundColor: _forest),
+              onPressed: () async {
+                final comm = commentaireController.text.trim();
+                if (comm.isEmpty) return;
+                final messenger = ScaffoldMessenger.of(context);
+                Navigator.of(ctx).pop();
+                await AvisRepository().publierAvis(widget.site.id, note, comm);
+                if (!mounted) return;
+                _chargerAvis();
+                messenger.showSnackBar(
+                  const SnackBar(content: Text('Avis publié avec succès !')),
+                );
+              },
+              child: const Text('Publier'),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 
   @override
@@ -1082,6 +1166,101 @@ class _SiteDetailViewState extends State<SiteDetailView> {
                     label: 'Longitude',
                     value: site.longitude.toStringAsFixed(4),
                   ),
+                  const SizedBox(height: 26),
+                  Row(
+                    children: [
+                      const Text(
+                        'Avis des voyageurs',
+                        style: TextStyle(
+                          color: _ink,
+                          fontSize: 18,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      const Spacer(),
+                      TextButton.icon(
+                        onPressed: _ouvrirAjouterAvisDialog,
+                        icon: const Icon(Icons.rate_review_rounded, size: 16, color: _forest),
+                        label: const Text('Donner mon avis', style: TextStyle(color: _forest, fontWeight: FontWeight.bold)),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 10),
+                  _isLoadingAvis
+                      ? const Center(child: CircularProgressIndicator())
+                      : _avis.isEmpty
+                          ? const Text('Aucun avis pour le moment. Soyez le premier à donner votre avis !', style: TextStyle(color: _muted))
+                          : Column(
+                              children: _avis.map((avis) {
+                                final note = avis['note'] ?? 5;
+                                final commentaire = avis['commentaire'] ?? '';
+                                final nom = avis['nom_utilisateur'] ?? 'Voyageur';
+                                final date = avis['date_publication'] ?? '';
+                                return Container(
+                                  width: double.infinity,
+                                  margin: const EdgeInsets.only(bottom: 12),
+                                  padding: const EdgeInsets.all(14),
+                                  decoration: BoxDecoration(
+                                    color: Colors.white,
+                                    borderRadius: BorderRadius.circular(16),
+                                    border: Border.all(color: const Color(0xFFE5EFE8)),
+                                    boxShadow: [
+                                      BoxShadow(
+                                        color: _ink.withValues(alpha: 0.03),
+                                        blurRadius: 8,
+                                        offset: const Offset(0, 2),
+                                      ),
+                                    ],
+                                  ),
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Row(
+                                        children: [
+                                          Text(
+                                            nom,
+                                            style: const TextStyle(
+                                              fontWeight: FontWeight.bold,
+                                              color: _ink,
+                                              fontSize: 13,
+                                            ),
+                                          ),
+                                          const Spacer(),
+                                          Row(
+                                            children: List.generate(
+                                              5,
+                                              (i) => Icon(
+                                                i < note ? Icons.star_rounded : Icons.star_border_rounded,
+                                                size: 14,
+                                                color: Colors.amber,
+                                              ),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                      const SizedBox(height: 6),
+                                      Text(
+                                        commentaire,
+                                        style: const TextStyle(
+                                          color: Color(0xFF53645A),
+                                          fontSize: 13,
+                                        ),
+                                      ),
+                                      if (date.isNotEmpty) ...[
+                                        const SizedBox(height: 4),
+                                        Text(
+                                          date,
+                                          style: const TextStyle(
+                                            color: _muted,
+                                            fontSize: 10,
+                                          ),
+                                        ),
+                                      ],
+                                    ],
+                                  ),
+                                );
+                              }).toList(),
+                            ),
                   const SizedBox(height: 26),
                   SizedBox(
                     width: double.infinity,

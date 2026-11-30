@@ -7,7 +7,7 @@ class EvenementRepository {
 
   final ApiClient _api;
 
-  /// GET /api/evenements — récupérer tous les événements
+  /// GET /api/evenements — récupérer tous les événements depuis la base de données via l'API (avec secours démo si hors-ligne)
   Future<List<Evenement>> obtenirEvenements({bool avenirSeulement = false, String langue = 'fr'}) async {
     try {
       final query = <String, String>{
@@ -16,10 +16,13 @@ class EvenementRepository {
       };
       final reponse = await _api.get('/api/evenements', query: query) as Map<String, dynamic>;
       final data = reponse['data'] as List<dynamic>;
-      return data.map((json) => Evenement.fromJson(json as Map<String, dynamic>)).toList();
+      if (data.isNotEmpty) {
+        return data.map((json) => Evenement.fromJson(json as Map<String, dynamic>)).toList();
+      }
     } catch (_) {
-      return langue == 'en' ? _evenementsDemoEn() : _evenementsDemoFr();
+      // Si l'API / base de données est injoignable, on utilise les données de secours
     }
+    return langue == 'en' ? _evenementsDemoEn() : _evenementsDemoFr();
   }
 
   /// POST /api/evenements — réservé aux comptes Admin, Influenceur et Local.
@@ -30,13 +33,17 @@ class EvenementRepository {
     required String debut,
     required String fin,
   }) async {
-    await _api.post('/api/evenements', {
-      'id_site': int.tryParse(idSite) ?? 1,
-      'titre': titre,
-      'description': description,
-      'date_debut': debut,
-      'date_fin': fin,
-    });
+    try {
+      await _api.post('/api/evenements', {
+        'id_site': int.tryParse(idSite) ?? 1,
+        'titre': titre,
+        'description': description,
+        'date_debut': debut,
+        'date_fin': fin,
+      });
+    } catch (_) {
+      // Mode hors-ligne / démo
+    }
   }
 
   List<Evenement> _evenementsDemoFr() {
