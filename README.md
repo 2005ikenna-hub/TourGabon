@@ -22,9 +22,11 @@ Types de compte : `Admin`, `Local`, `Étranger`.
 
 ```
 npm install
-cp .env.example .env     # renseigner XMLFORGE_USER, XMLFORGE_PASSWORD, JWT_SECRET
+cp .env.example .env     # renseigner l'identifiant de base XMLForge et les identifiants TCP
 npm start                # http://localhost:3000
 ```
+
+L'inscription enregistre le compte dans XMLForge : l'API doit être démarrée et `/api/health` doit indiquer `xmlforge.ready: true`. Renseigner `XMLFORGE_DATABASE_ID` avec l'identifiant exact de la base XMLForge, ainsi que `XMLFORGE_USER` et `XMLFORGE_PASSWORD`. Sans API ou connexion à la base, l'inscription échoue et aucun compte n'est créé.
 
 | Méthode | Route | Accès |
 |---|---|---|

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../models/repositories/utilisateur_repository.dart';
 import '../models/utilisateur.dart';
 
@@ -32,7 +33,8 @@ class _AdminUsersDialogState extends State<AdminUsersDialog> {
     });
 
     try {
-      final list = await widget.utilisateurRepository.obtenirTousLesUtilisateurs();
+      final list = await widget.utilisateurRepository
+          .obtenirTousLesUtilisateurs();
       if (!mounted) return;
       setState(() {
         _users = list;
@@ -72,23 +74,28 @@ class _AdminUsersDialogState extends State<AdminUsersDialog> {
         title: Text('Modifier le rôle de ${user.nom}'),
         content: StatefulBuilder(
           builder: (ctx2, setStateModal) {
-            return Column(
-              mainAxisSize: MainAxisSize.min,
-              children: roles.map((r) {
-                return RadioListTile<String>(
-                  title: Text(r == 'Influenceur' ? 'Influenceur ⭐' : r),
-                  value: r,
-                  groupValue: nouveauRole,
-                  onChanged: (val) {
-                    if (val != null) setStateModal(() => nouveauRole = val);
-                  },
-                );
-              }).toList(),
+            return RadioGroup<String>(
+              groupValue: nouveauRole,
+              onChanged: (value) {
+                if (value != null) setStateModal(() => nouveauRole = value);
+              },
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: roles.map((role) {
+                  return RadioListTile<String>(
+                    title: Text(role == 'Influenceur' ? 'Influenceur ⭐' : role),
+                    value: role,
+                  );
+                }).toList(),
+              ),
             );
           },
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.of(ctx).pop(null), child: const Text('Annuler')),
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(null),
+            child: const Text('Annuler'),
+          ),
           FilledButton(
             onPressed: () => Navigator.of(ctx).pop(nouveauRole),
             style: FilledButton.styleFrom(backgroundColor: _forest),
@@ -111,9 +118,8 @@ class _AdminUsersDialogState extends State<AdminUsersDialog> {
         );
       } catch (e) {
         if (!mounted) return;
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Erreur : $e')),
-        );
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text('Erreur : $e')));
       }
     }
   }
@@ -123,9 +129,14 @@ class _AdminUsersDialogState extends State<AdminUsersDialog> {
       context: context,
       builder: (ctx) => AlertDialog(
         title: const Text('Confirmer la suppression'),
-        content: Text('Voulez-vous vraiment supprimer l’utilisateur ${user.nom} (${user.email}) ?'),
+        content: Text(
+          'Voulez-vous vraiment supprimer l’utilisateur ${user.nom} (${user.email}) ?',
+        ),
         actions: [
-          TextButton(onPressed: () => Navigator.of(ctx).pop(false), child: const Text('Annuler')),
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: const Text('Annuler'),
+          ),
           FilledButton(
             onPressed: () => Navigator.of(ctx).pop(true),
             style: FilledButton.styleFrom(backgroundColor: Colors.red),
@@ -145,9 +156,8 @@ class _AdminUsersDialogState extends State<AdminUsersDialog> {
         );
       } catch (e) {
         if (!mounted) return;
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Erreur : $e')),
-        );
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text('Erreur : $e')));
       }
     }
   }
@@ -199,7 +209,11 @@ class _AdminUsersDialogState extends State<AdminUsersDialog> {
           const SizedBox(width: 4),
           Text(
             label,
-            style: TextStyle(color: fg, fontSize: 11, fontWeight: FontWeight.bold),
+            style: TextStyle(
+              color: fg,
+              fontSize: 11,
+              fontWeight: FontWeight.bold,
+            ),
           ),
         ],
       ),
@@ -218,12 +232,20 @@ class _AdminUsersDialogState extends State<AdminUsersDialog> {
           children: [
             Row(
               children: [
-                const Icon(Icons.manage_accounts_rounded, color: _forest, size: 28),
+                const Icon(
+                  Icons.manage_accounts_rounded,
+                  color: _forest,
+                  size: 28,
+                ),
                 const SizedBox(width: 10),
                 const Expanded(
                   child: Text(
                     'Gestion des Utilisateurs',
-                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: _ink),
+                    style: TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.bold,
+                      color: _ink,
+                    ),
                   ),
                 ),
                 FilledButton.icon(
@@ -244,55 +266,67 @@ class _AdminUsersDialogState extends State<AdminUsersDialog> {
               child: _isLoading
                   ? const Center(child: CircularProgressIndicator())
                   : _error != null
-                      ? Center(
-                          child: Column(
+                  ? Center(
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text('Erreur : $_error'),
+                          const SizedBox(height: 12),
+                          ElevatedButton(
+                            onPressed: _chargerUtilisateurs,
+                            child: const Text('Réessayer'),
+                          ),
+                        ],
+                      ),
+                    )
+                  : _users.isEmpty
+                  ? const Center(child: Text('Aucun utilisateur trouvé'))
+                  : ListView.separated(
+                      itemCount: _users.length,
+                      separatorBuilder: (_, _) => const Divider(height: 1),
+                      itemBuilder: (context, index) {
+                        final u = _users[index];
+                        return ListTile(
+                          leading: CircleAvatar(
+                            backgroundColor: _forest.withValues(alpha: 0.1),
+                            child: Text(
+                              u.nom.isNotEmpty ? u.nom[0].toUpperCase() : 'U',
+                              style: const TextStyle(
+                                color: _forest,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ),
+                          title: Text(
+                            u.nom,
+                            style: const TextStyle(fontWeight: FontWeight.bold),
+                          ),
+                          subtitle: Text(u.email),
+                          trailing: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              Text('Erreur : $_error'),
-                              const SizedBox(height: 12),
-                              ElevatedButton(
-                                onPressed: _chargerUtilisateurs,
-                                child: const Text('Réessayer'),
+                              _buildRoleBadge(u.type),
+                              IconButton(
+                                tooltip: 'Changer le rôle',
+                                icon: const Icon(
+                                  Icons.edit_rounded,
+                                  color: Colors.blueAccent,
+                                ),
+                                onPressed: () => _changerRole(u),
+                              ),
+                              IconButton(
+                                tooltip: 'Supprimer',
+                                icon: const Icon(
+                                  Icons.delete_outline_rounded,
+                                  color: Colors.redAccent,
+                                ),
+                                onPressed: () => _supprimerUtilisateur(u),
                               ),
                             ],
                           ),
-                        )
-                      : _users.isEmpty
-                          ? const Center(child: Text('Aucun utilisateur trouvé'))
-                          : ListView.separated(
-                              itemCount: _users.length,
-                              separatorBuilder: (_, _) => const Divider(height: 1),
-                              itemBuilder: (context, index) {
-                                final u = _users[index];
-                                return ListTile(
-                                  leading: CircleAvatar(
-                                    backgroundColor: _forest.withValues(alpha: 0.1),
-                                    child: Text(
-                                      u.nom.isNotEmpty ? u.nom[0].toUpperCase() : 'U',
-                                      style: const TextStyle(color: _forest, fontWeight: FontWeight.bold),
-                                    ),
-                                  ),
-                                  title: Text(u.nom, style: const TextStyle(fontWeight: FontWeight.bold)),
-                                  subtitle: Text(u.email),
-                                  trailing: Row(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      _buildRoleBadge(u.type),
-                                      IconButton(
-                                        tooltip: 'Changer le rôle',
-                                        icon: const Icon(Icons.edit_rounded, color: Colors.blueAccent),
-                                        onPressed: () => _changerRole(u),
-                                      ),
-                                      IconButton(
-                                        tooltip: 'Supprimer',
-                                        icon: const Icon(Icons.delete_outline_rounded, color: Colors.redAccent),
-                                        onPressed: () => _supprimerUtilisateur(u),
-                                      ),
-                                    ],
-                                  ),
-                                );
-                              },
-                            ),
+                        );
+                      },
+                    ),
             ),
           ],
         ),
@@ -349,9 +383,8 @@ class _AddUserDialogState extends State<_AddUserDialog> {
     } catch (e) {
       if (!mounted) return;
       setState(() => _isLoading = false);
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Erreur : $e')),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text('Erreur : $e')));
     }
   }
 
@@ -369,32 +402,50 @@ class _AddUserDialogState extends State<_AddUserDialog> {
               children: [
                 TextFormField(
                   controller: _nomController,
-                  decoration: const InputDecoration(labelText: 'Nom complet', border: OutlineInputBorder()),
-                  validator: (v) => (v == null || v.trim().isEmpty) ? 'Requis' : null,
+                  decoration: const InputDecoration(
+                    labelText: 'Nom complet',
+                    border: OutlineInputBorder(),
+                  ),
+                  validator: (v) =>
+                      (v == null || v.trim().isEmpty) ? 'Requis' : null,
                 ),
                 const SizedBox(height: 12),
                 TextFormField(
                   controller: _emailController,
                   keyboardType: TextInputType.emailAddress,
-                  decoration: const InputDecoration(labelText: 'Adresse e-mail', border: OutlineInputBorder()),
-                  validator: (v) => (v == null || !v.contains('@')) ? 'Email valide requis' : null,
+                  decoration: const InputDecoration(
+                    labelText: 'Adresse e-mail',
+                    border: OutlineInputBorder(),
+                  ),
+                  validator: (v) => (v == null || !v.contains('@'))
+                      ? 'Email valide requis'
+                      : null,
                 ),
                 const SizedBox(height: 12),
                 TextFormField(
                   controller: _passController,
                   obscureText: true,
-                  decoration: const InputDecoration(labelText: 'Mot de passe (6 min.)', border: OutlineInputBorder()),
-                  validator: (v) => (v == null || v.length < 6) ? '6 car. min.' : null,
+                  decoration: const InputDecoration(
+                    labelText: 'Mot de passe (6 min.)',
+                    border: OutlineInputBorder(),
+                  ),
+                  validator: (v) =>
+                      (v == null || v.length < 6) ? '6 car. min.' : null,
                 ),
                 const SizedBox(height: 12),
                 DropdownButtonFormField<String>(
                   initialValue: _selectedType,
-                  decoration: const InputDecoration(labelText: 'Rôle / Type d’utilisateur', border: OutlineInputBorder()),
+                  decoration: const InputDecoration(
+                    labelText: 'Rôle / Type d’utilisateur',
+                    border: OutlineInputBorder(),
+                  ),
                   items: _types
-                      .map((t) => DropdownMenuItem(
-                            value: t,
-                            child: Text(t == 'Influenceur' ? 'Influenceur ⭐' : t),
-                          ))
+                      .map(
+                        (t) => DropdownMenuItem(
+                          value: t,
+                          child: Text(t == 'Influenceur' ? 'Influenceur ⭐' : t),
+                        ),
+                      )
                       .toList(),
                   onChanged: (v) {
                     if (v != null) setState(() => _selectedType = v);
@@ -403,7 +454,10 @@ class _AddUserDialogState extends State<_AddUserDialog> {
                 const SizedBox(height: 12),
                 DropdownButtonFormField<String>(
                   initialValue: _selectedLangue,
-                  decoration: const InputDecoration(labelText: 'Langue préférée', border: OutlineInputBorder()),
+                  decoration: const InputDecoration(
+                    labelText: 'Langue préférée',
+                    border: OutlineInputBorder(),
+                  ),
                   items: const [
                     DropdownMenuItem(value: 'fr', child: Text('🇫🇷 Français')),
                     DropdownMenuItem(value: 'en', child: Text('🇬🇧 English')),
@@ -426,7 +480,11 @@ class _AddUserDialogState extends State<_AddUserDialog> {
           onPressed: _isLoading ? null : _soumettre,
           style: FilledButton.styleFrom(backgroundColor: _forest),
           child: _isLoading
-              ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(color: Colors.white))
+              ? const SizedBox(
+                  width: 18,
+                  height: 18,
+                  child: CircularProgressIndicator(color: Colors.white),
+                )
               : const Text('Créer l’utilisateur'),
         ),
       ],

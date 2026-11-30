@@ -24,6 +24,43 @@ app.get('/', (req, res) => {
   res.send("API TourGabon en cours d'exécution...");
 });
 
+app.get('/api/health', async (req, res) => {
+  const xmlforge = require('./config/xmlforge');
+  const credentialsConfigured = Boolean(
+    process.env.XMLFORGE_USER && process.env.XMLFORGE_PASSWORD,
+  );
+  const databaseId =
+    process.env.XMLFORGE_DATABASE_ID || process.env.XMLFORGE_DATABASE || '';
+  const tcpReachable = await xmlforge.isTcpReachable();
+  let databaseAuthenticated = false;
+  let databaseError = null;
+
+  if (tcpReachable && credentialsConfigured && databaseId) {
+    try {
+      await xmlforge.query('SELECT 1 AS health_check');
+      databaseAuthenticated = true;
+    } catch (error) {
+      databaseError = error.message;
+    }
+  }
+
+  res.status(200).json({
+    success: true,
+    api: 'ok',
+    xmlforge: {
+      host: process.env.XMLFORGE_HOST || '127.0.0.1',
+      port: Number(process.env.XMLFORGE_PORT || 3307),
+      databaseId: databaseId || null,
+      tcpReachable,
+      credentialsConfigured,
+      databaseConfigured: Boolean(databaseId),
+      databaseAuthenticated,
+      ready: databaseAuthenticated,
+      error: databaseError,
+    },
+  });
+});
+
 app.listen(PORT, () => {
   console.log(`Serveur démarré sur http://localhost:${PORT}`);
 });

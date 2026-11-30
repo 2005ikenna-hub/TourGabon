@@ -8,6 +8,8 @@ import 'package:geolocator/geolocator.dart';
 import 'package:http/http.dart' as http;
 import 'package:latlong2/latlong.dart';
 
+import '../models/site_touristique.dart';
+
 const _forest = Color(0xFF145C43);
 const _ocean = Color(0xFF167F9C);
 const _ink = Color(0xFF18352A);
@@ -15,7 +17,9 @@ const _muted = Color(0xFF77847B);
 const _loango = LatLng(-2.25, 9.6167);
 
 class GabonMapView extends StatefulWidget {
-  const GabonMapView({super.key});
+  const GabonMapView({super.key, required this.sites});
+
+  final List<SiteTouristique> sites;
 
   @override
   State<GabonMapView> createState() => _GabonMapViewState();
@@ -25,6 +29,7 @@ class _GabonMapViewState extends State<GabonMapView> {
   final MapController _mapController = MapController();
 
   Position? _position;
+  SiteTouristique? _selectedSite;
   List<LatLng> _routePoints = const [];
   double? _routeDistanceMeters;
   Duration? _routeDuration;
@@ -33,6 +38,67 @@ class _GabonMapViewState extends State<GabonMapView> {
   bool _isRouting = false;
   bool _mapReady = false;
   bool _permissionPermanentlyDenied = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _selectedSite = _siteLoango ?? _firstSiteWithValidCoordinates;
+  }
+
+  @override
+  void didUpdateWidget(covariant GabonMapView oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.sites.isEmpty && widget.sites.isNotEmpty) {
+      _selectedSite = _siteLoango ?? _firstSiteWithValidCoordinates;
+      if (_mapReady && _selectedSite != null) {
+        _mapController.move(_destination, 10);
+      }
+    }
+  }
+
+  SiteTouristique? get _siteLoango {
+    for (final site in widget.sites) {
+      if (site.nom.toLowerCase().contains('loango') &&
+          _hasValidCoordinates(site)) {
+        return site;
+      }
+    }
+    return null;
+  }
+
+  SiteTouristique? get _firstSiteWithValidCoordinates {
+    for (final site in widget.sites) {
+      if (_hasValidCoordinates(site)) return site;
+    }
+    return null;
+  }
+
+  static bool _hasValidCoordinates(SiteTouristique site) {
+    return site.latitude.isFinite &&
+        site.longitude.isFinite &&
+        site.latitude >= -90 &&
+        site.latitude <= 90 &&
+        site.longitude >= -180 &&
+        site.longitude <= 180;
+  }
+
+  LatLng get _destination => _selectedSite == null
+      ? _loango
+      : LatLng(_selectedSite!.latitude, _selectedSite!.longitude);
+
+  void _selectionnerSite(SiteTouristique site) {
+    if (!_hasValidCoordinates(site)) return;
+    setState(() {
+      _selectedSite = site;
+      _routePoints = const [];
+      _routeDistanceMeters = null;
+      _routeDuration = null;
+      _errorMessage = null;
+    });
+    if (_mapReady) {
+      _mapController.move(_destination, 10);
+    }
+  }
 
   Future<bool> _localiser() async {
     setState(() {
@@ -127,7 +193,7 @@ class _GabonMapViewState extends State<GabonMapView> {
       'router.project-osrm.org',
       '/route/v1/driving/'
           '${position.longitude},${position.latitude};'
-          '${_loango.longitude},${_loango.latitude}',
+          '${_destination.longitude},${_destination.latitude}',
       {'overview': 'full', 'geometries': 'geojson', 'steps': 'false'},
     );
 
@@ -241,26 +307,51 @@ class _GabonMapViewState extends State<GabonMapView> {
   @override
   Widget build(BuildContext context) {
     final markers = <Marker>[
-      Marker(
-        point: _loango,
-        width: 52,
-        height: 76,
-        child: const Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(Icons.location_on, color: _forest, size: 42),
-            Text(
-              'Loango',
-              style: TextStyle(
-                color: _ink,
-                fontSize: 10,
-                fontWeight: FontWeight.w800,
-                shadows: [Shadow(color: Colors.white, blurRadius: 4)],
+      for (final site in widget.sites.where(_hasValidCoordinates))
+        Marker(
+          point: LatLng(site.latitude, site.longitude),
+          width: 128,
+          height: 62,
+          child: Tooltip(
+            message: site.nom,
+            child: InkWell(
+              key: ValueKey('map-site-marker-${site.id}'),
+              onTap: () => _selectionnerSite(site),
+              borderRadius: BorderRadius.circular(20),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(
+                    Icons.location_on,
+                    color: _selectedSite?.id == site.id ? _forest : _ocean,
+                    size: 36,
+                  ),
+                  Container(
+                    constraints: const BoxConstraints(maxWidth: 120),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 5,
+                      vertical: 2,
+                    ),
+                    decoration: BoxDecoration(
+                      color: Colors.white.withValues(alpha: 0.9),
+                      borderRadius: BorderRadius.circular(6),
+                    ),
+                    child: Text(
+                      site.nom,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        color: _ink,
+                        fontSize: 9,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
-          ],
+          ),
         ),
-      ),
       if (_position case final position?)
         Marker(
           point: LatLng(position.latitude, position.longitude),
@@ -310,22 +401,50 @@ class _GabonMapViewState extends State<GabonMapView> {
                     ),
                     SizedBox(height: 3),
                     Text(
-                      'Ta position et la route vers Loango',
+                      'Sélectionne un lieu pour voir sa position',
                       style: TextStyle(color: _muted, fontSize: 12),
                     ),
                   ],
                 ),
               ),
               IconButton.filledTonal(
-                tooltip: 'Recentrer la carte sur Loango',
+                tooltip: 'Recentrer sur ${_selectedSite?.nom ?? 'Loango'}',
                 onPressed: () {
-                  _mapController.move(_loango, 7);
+                  _mapController.move(_destination, 10);
                 },
-                icon: const Icon(Icons.park_outlined),
+                icon: const Icon(Icons.place_outlined),
               ),
             ],
           ),
         ),
+        if (widget.sites.any(_hasValidCoordinates))
+          SizedBox(
+            height: 46,
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.symmetric(horizontal: 18),
+              scrollDirection: Axis.horizontal,
+              child: Row(
+                children: [
+                  for (final site in widget.sites.where(_hasValidCoordinates))
+                    Padding(
+                      padding: const EdgeInsets.only(right: 8),
+                      child: ChoiceChip(
+                        key: ValueKey('map-site-selector-${site.id}'),
+                        label: Text(site.nom),
+                        selected: _selectedSite?.id == site.id,
+                        onSelected: (_) => _selectionnerSite(site),
+                        selectedColor: const Color(0xFFDCECE1),
+                        labelStyle: TextStyle(
+                          color: _selectedSite?.id == site.id ? _forest : _ink,
+                          fontSize: 12,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ),
         Expanded(
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 14),
@@ -336,7 +455,7 @@ class _GabonMapViewState extends State<GabonMapView> {
                   FlutterMap(
                     mapController: _mapController,
                     options: MapOptions(
-                      initialCenter: _loango,
+                      initialCenter: _destination,
                       initialZoom: 6,
                       minZoom: 3,
                       maxZoom: 18,
@@ -406,6 +525,29 @@ class _GabonMapViewState extends State<GabonMapView> {
             ),
           ),
         ),
+        if (_selectedSite != null)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(18, 10, 18, 0),
+            child: Container(
+              width: double.infinity,
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+              decoration: BoxDecoration(
+                color: const Color(0xFFE6F0EB),
+                borderRadius: BorderRadius.circular(14),
+              ),
+              child: Text(
+                'Position de ${_selectedSite!.nom} : '
+                '${_selectedSite!.latitude.toStringAsFixed(4)}, '
+                '${_selectedSite!.longitude.toStringAsFixed(4)}',
+                key: const ValueKey('selected-map-site-position'),
+                style: const TextStyle(
+                  color: _ink,
+                  fontSize: 12,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ),
+          ),
         if (_routeDistanceMeters != null && _routeDuration != null)
           Padding(
             padding: const EdgeInsets.fromLTRB(18, 12, 18, 0),
@@ -511,7 +653,9 @@ class _GabonMapViewState extends State<GabonMapView> {
                         )
                       : const Icon(Icons.directions),
                   label: Text(
-                    _isRouting ? 'Calcul…' : 'Itinéraire vers Loango',
+                    _isRouting
+                        ? 'Calcul…'
+                        : 'Itinéraire vers ${_selectedSite?.nom ?? 'Loango'}',
                   ),
                   style: FilledButton.styleFrom(
                     minimumSize: const Size.fromHeight(48),

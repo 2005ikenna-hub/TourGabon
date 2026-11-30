@@ -1,7 +1,14 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
 
+import 'package:tour_gabon/controllers/auth_controller.dart';
 import 'package:tour_gabon/main.dart';
+import 'package:tour_gabon/models/data_sources/api_client.dart';
+import 'package:tour_gabon/models/repositories/utilisateur_repository.dart';
 
 Future<void> ouvrirApplication(WidgetTester tester) async {
   await tester.pumpWidget(const MyApp());
@@ -354,12 +361,15 @@ void main() {
 
     expect(find.byKey(const ValueKey('site-photo-carousel-4')), findsOneWidget);
     expect(
-      find.byWidgetPredicate(
-        (widget) =>
-            widget is Image &&
-            widget.image is AssetImage &&
-            (widget.image as AssetImage).assetName ==
-                'images/Lambarene/Lambarene1.jpg',
+      find.descendant(
+        of: find.byKey(const ValueKey('site-photo-carousel-4')),
+        matching: find.byWidgetPredicate(
+          (widget) =>
+              widget is Image &&
+              widget.image is AssetImage &&
+              (widget.image as AssetImage).assetName ==
+                  'images/Lambarene/Lambarene1.jpg',
+        ),
       ),
       findsOneWidget,
     );
@@ -451,14 +461,16 @@ void main() {
           .first,
     );
 
-    expect(find.byKey(const ValueKey('site-photo-carousel-10')), findsOneWidget);
+    expect(
+      find.byKey(const ValueKey('site-photo-carousel-10')),
+      findsOneWidget,
+    );
     expect(
       find.byWidgetPredicate(
         (widget) =>
             widget is Image &&
             widget.image is AssetImage &&
-            (widget.image as AssetImage).assetName ==
-                'images/Oyem/Oyem1.jpg',
+            (widget.image as AssetImage).assetName == 'images/Oyem/Oyem1.jpg',
       ),
       findsOneWidget,
     );
@@ -531,9 +543,29 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Carte du Gabon'), findsOneWidget);
+    expect(find.byKey(const ValueKey('map-site-marker-1')), findsOneWidget);
+    expect(find.byKey(const ValueKey('map-site-selector-8')), findsOneWidget);
+    expect(
+      find.text('Position de Parc national de Loango : -2.2500, 9.6167'),
+      findsOneWidget,
+    );
     expect(find.text('Me localiser'), findsOneWidget);
-    expect(find.text('Itinéraire vers Loango'), findsOneWidget);
+    expect(
+      find.text('Itinéraire vers Parc national de Loango'),
+      findsOneWidget,
+    );
     expect(find.text('© OpenStreetMap contributors'), findsOneWidget);
+
+    final portGentil = find.byKey(const ValueKey('map-site-selector-8'));
+    await tester.ensureVisible(portGentil);
+    await tester.tap(portGentil);
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text('Position de Port-Gentil : -0.7193, 8.7815'),
+      findsOneWidget,
+    );
+    expect(find.text('Itinéraire vers Port-Gentil'), findsOneWidget);
   });
 
   testWidgets('navigue entre la connexion et l’inscription', (
@@ -545,7 +577,9 @@ void main() {
     expect(find.text('Connexion'), findsOneWidget);
     expect(find.text('Pas encore de compte ? S’inscrire'), findsOneWidget);
 
-    await tester.tap(find.text('Pas encore de compte ? S’inscrire'));
+    final registerLink = find.text('Pas encore de compte ? S’inscrire');
+    await tester.ensureVisible(registerLink);
+    await tester.tap(registerLink);
     await tester.pumpAndSettle();
 
     expect(find.text('INSCRIPTION'), findsOneWidget);
@@ -571,18 +605,40 @@ void main() {
   testWidgets('maintient le compte utilisateur connecté après connexion', (
     WidgetTester tester,
   ) async {
-    await tester.pumpWidget(const MyApp(startWithLogin: true));
+    final api = ApiClient(
+      client: MockClient(
+        (_) async => http.Response(
+          jsonEncode({
+            'token': 'test-token',
+            'user': {
+              'id': '2',
+              'nom': 'Marie-Claire Mboumba',
+              'email': 'mc.mboumba@tourgabon.example',
+              'type': 'Local',
+              'langue_preference': 'fr',
+            },
+          }),
+          200,
+        ),
+      ),
+      baseUrl: 'http://localhost:3000',
+    );
+    final authController = AuthController(
+      repository: UtilisateurRepository(api: api),
+    );
+    await tester.pumpWidget(
+      MyApp(startWithLogin: true, authController: authController),
+    );
     await tester.pumpAndSettle();
 
     await tester.enterText(
       find.byType(TextFormField).first,
       'mc.mboumba@tourgabon.example',
     );
-    await tester.enterText(
-      find.byType(TextFormField).at(1),
-      'motdepasse123',
-    );
-    await tester.tap(find.text('Se connecter'));
+    await tester.enterText(find.byType(TextFormField).at(1), 'motdepasse123');
+    final loginButton = find.text('Se connecter');
+    await tester.ensureVisible(loginButton);
+    await tester.tap(loginButton);
     await tester.pumpAndSettle();
 
     final profileBtn = find.byKey(const ValueKey('user-profile-button'));

@@ -153,25 +153,29 @@ class _DiscoverViewState extends State<DiscoverView> {
     return Scaffold(
       body: SafeArea(
         child: _selectedTabIndex == 3
-            ? const GabonMapView()
+            ? GabonMapView(sites: _sites)
             : _selectedTabIndex == 1
-                ? EvenementsView(
-                    evenementRepository: EvenementRepository(),
-                    authController: widget.authController,
-                  )
-                : _isLoading
-                    ? const Center(child: CircularProgressIndicator())
-                    : _hasError
-                        ? _buildErreur()
-                        : _buildCatalogue(),
+            ? EvenementsView(
+                evenementRepository: EvenementRepository(),
+                authController: widget.authController,
+              )
+            : _isLoading
+            ? const Center(child: CircularProgressIndicator())
+            : _hasError
+            ? _buildErreur()
+            : _buildCatalogue(),
       ),
-      floatingActionButton: (peutAjouterSite || peutAjouterEvenement) && (_selectedTabIndex == 0 || _selectedTabIndex == 1)
+      floatingActionButton:
+          (peutAjouterSite || peutAjouterEvenement) &&
+              (_selectedTabIndex == 0 || _selectedTabIndex == 1)
           ? FloatingActionButton.extended(
               onPressed: () {
                 showModalBottomSheet<void>(
                   context: context,
                   shape: const RoundedRectangleBorder(
-                    borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+                    borderRadius: BorderRadius.vertical(
+                      top: Radius.circular(20),
+                    ),
                   ),
                   builder: (ctx) => SafeArea(
                     child: Padding(
@@ -181,9 +185,17 @@ class _DiscoverViewState extends State<DiscoverView> {
                         children: [
                           if (peutAjouterSite)
                             ListTile(
-                              leading: const Icon(Icons.add_location_alt_rounded, color: _forest),
-                              title: const Text('Ajouter un site touristique', style: TextStyle(fontWeight: FontWeight.bold)),
-                              subtitle: const Text('Publier un nouveau lieu sur la carte/catalogue'),
+                              leading: const Icon(
+                                Icons.add_location_alt_rounded,
+                                color: _forest,
+                              ),
+                              title: const Text(
+                                'Ajouter un site touristique',
+                                style: TextStyle(fontWeight: FontWeight.bold),
+                              ),
+                              subtitle: const Text(
+                                'Publier un nouveau lieu sur la carte/catalogue',
+                              ),
                               onTap: () {
                                 Navigator.of(ctx).pop();
                                 _ouvrirAjoutSite();
@@ -191,9 +203,17 @@ class _DiscoverViewState extends State<DiscoverView> {
                             ),
                           if (peutAjouterEvenement)
                             ListTile(
-                              leading: const Icon(Icons.event_available_rounded, color: _ocean),
-                              title: const Text('Ajouter un événement', style: TextStyle(fontWeight: FontWeight.bold)),
-                              subtitle: const Text('Publier une manifestation ou activité'),
+                              leading: const Icon(
+                                Icons.event_available_rounded,
+                                color: _ocean,
+                              ),
+                              title: const Text(
+                                'Ajouter un événement',
+                                style: TextStyle(fontWeight: FontWeight.bold),
+                              ),
+                              subtitle: const Text(
+                                'Publier une manifestation ou activité',
+                              ),
                               onTap: () {
                                 Navigator.of(ctx).pop();
                                 _ouvrirAjoutEvenement();
@@ -207,7 +227,13 @@ class _DiscoverViewState extends State<DiscoverView> {
               },
               backgroundColor: _forest,
               icon: const Icon(Icons.add_rounded, color: Colors.white),
-              label: const Text('Publier', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+              label: const Text(
+                'Publier',
+                style: TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
             )
           : null,
       bottomNavigationBar: NavigationBar(
@@ -362,7 +388,8 @@ class _DiscoverViewState extends State<DiscoverView> {
                               ? 'Mon profil (${widget.authController!.utilisateur!.nom})'
                               : 'Profil / Connexion',
                           onPressed: () async {
-                            final auth = widget.authController ?? AuthController();
+                            final auth =
+                                widget.authController ?? AuthController();
                             await Navigator.of(context).push(
                               MaterialPageRoute<void>(
                                 builder: (_) => ProfileView(

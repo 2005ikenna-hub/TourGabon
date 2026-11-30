@@ -15,21 +15,13 @@ class UtilisateurRepository {
     required String type,
     required String langue,
   }) async {
-    try {
-      await _api.post('/api/auth/register', {
-        'nom': nom,
-        'email': email,
-        'mots_de_passe': motDePasse,
-        'type': type,
-        'langue_preference': langue,
-      });
-    } on ApiException catch (e) {
-      if (e.message.contains('injoignable') || e.message.contains('répond pas')) {
-        // En mode hors-ligne : création temporaire
-        return;
-      }
-      rethrow;
-    }
+    await _api.post('/api/auth/register', {
+      'nom': nom,
+      'email': email,
+      'mots_de_passe': motDePasse,
+      'type': type,
+      'langue_preference': langue,
+    });
   }
 
   /// POST /api/auth/login — mémorise le jeton JWT pour les requêtes suivantes.

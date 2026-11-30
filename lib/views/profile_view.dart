@@ -69,9 +69,8 @@ class _ProfileViewState extends State<ProfileView> {
     } catch (error) {
       if (!mounted) return;
       setState(() => _isLoading = false);
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Erreur : $error')),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text('Erreur : $error')));
     }
   }
 
@@ -92,18 +91,25 @@ class _ProfileViewState extends State<ProfileView> {
     final res = await showDialog<bool>(
       context: context,
       builder: (_) => AddSiteDialog(
-        siteController: SiteController(widget.siteCatalog, langue: widget.authController.langue),
+        siteController: SiteController(
+          widget.siteCatalog,
+          langue: widget.authController.langue,
+        ),
       ),
     );
     if (res == true && mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Nouveau site touristique ajouté avec succès !')),
+        const SnackBar(
+          content: Text('Nouveau site touristique ajouté avec succès !'),
+        ),
       );
     }
   }
 
   Future<void> _ouvrirAjoutEvenement() async {
-    final sites = await widget.siteCatalog.obtenirSitesParLangue(widget.authController.langue);
+    final sites = await widget.siteCatalog.obtenirSitesParLangue(
+      widget.authController.langue,
+    );
     if (!mounted) return;
     final res = await showDialog<bool>(
       context: context,
@@ -122,9 +128,8 @@ class _ProfileViewState extends State<ProfileView> {
   Future<void> _ouvrirGestionUtilisateurs() async {
     await showDialog<void>(
       context: context,
-      builder: (_) => AdminUsersDialog(
-        utilisateurRepository: UtilisateurRepository(),
-      ),
+      builder: (_) =>
+          AdminUsersDialog(utilisateurRepository: UtilisateurRepository()),
     );
   }
 
@@ -220,10 +225,12 @@ class _ProfileViewState extends State<ProfileView> {
                           backgroundColor: user.estAdmin
                               ? const Color(0xFFC82333)
                               : user.estInfluenceur
-                                  ? const Color(0xFFD97706)
-                                  : _forest,
+                              ? const Color(0xFFD97706)
+                              : _forest,
                           child: Text(
-                            user.nom.isNotEmpty ? user.nom[0].toUpperCase() : 'U',
+                            user.nom.isNotEmpty
+                                ? user.nom[0].toUpperCase()
+                                : 'U',
                             style: const TextStyle(
                               color: Colors.white,
                               fontSize: 32,
@@ -252,7 +259,9 @@ class _ProfileViewState extends State<ProfileView> {
                   ),
 
                   // Section Rôles et Actions d'ajout (Admin, Influenceur, Local)
-                  if (user.peutGererUtilisateurs || user.peutAjouterSite || user.peutAjouterEvenement) ...[
+                  if (user.peutGererUtilisateurs ||
+                      user.peutAjouterSite ||
+                      user.peutAjouterEvenement) ...[
                     const SizedBox(height: 20),
                     Container(
                       width: double.infinity,
@@ -273,7 +282,10 @@ class _ProfileViewState extends State<ProfileView> {
                         children: [
                           const Row(
                             children: [
-                              Icon(Icons.admin_panel_settings_outlined, color: _forest),
+                              Icon(
+                                Icons.admin_panel_settings_outlined,
+                                color: _forest,
+                              ),
                               SizedBox(width: 8),
                               Text(
                                 'Espace de Gestion & Contenu',
@@ -287,56 +299,95 @@ class _ProfileViewState extends State<ProfileView> {
                           ),
                           const SizedBox(height: 14),
                           if (user.peutGererUtilisateurs) ...[
-                            ListTile(
-                              contentPadding: EdgeInsets.zero,
-                              leading: Container(
-                                padding: const EdgeInsets.all(8),
-                                decoration: BoxDecoration(
-                                  color: Colors.purple.withValues(alpha: 0.1),
-                                  borderRadius: BorderRadius.circular(12),
+                            Material(
+                              color: Colors.transparent,
+                              child: ListTile(
+                                contentPadding: EdgeInsets.zero,
+                                leading: Container(
+                                  padding: const EdgeInsets.all(8),
+                                  decoration: BoxDecoration(
+                                    color: Colors.purple.withValues(alpha: 0.1),
+                                    borderRadius: BorderRadius.circular(12),
+                                  ),
+                                  child: const Icon(
+                                    Icons.manage_accounts_rounded,
+                                    color: Colors.purple,
+                                  ),
                                 ),
-                                child: const Icon(Icons.manage_accounts_rounded, color: Colors.purple),
+                                title: const Text(
+                                  'Gérer les utilisateurs',
+                                  style: TextStyle(fontWeight: FontWeight.bold),
+                                ),
+                                subtitle: const Text(
+                                  'Ajouter, modifier les rôles (Influenceur, Admin...) ou supprimer',
+                                ),
+                                trailing: const Icon(
+                                  Icons.chevron_right_rounded,
+                                ),
+                                onTap: _ouvrirGestionUtilisateurs,
                               ),
-                              title: const Text('Gérer les utilisateurs', style: TextStyle(fontWeight: FontWeight.bold)),
-                              subtitle: const Text('Ajouter, modifier les rôles (Influenceur, Admin...) ou supprimer'),
-                              trailing: const Icon(Icons.chevron_right_rounded),
-                              onTap: _ouvrirGestionUtilisateurs,
                             ),
                             const Divider(),
                           ],
                           if (user.peutAjouterSite) ...[
-                            ListTile(
-                              contentPadding: EdgeInsets.zero,
-                              leading: Container(
-                                padding: const EdgeInsets.all(8),
-                                decoration: BoxDecoration(
-                                  color: _forest.withValues(alpha: 0.1),
-                                  borderRadius: BorderRadius.circular(12),
+                            Material(
+                              color: Colors.transparent,
+                              child: ListTile(
+                                contentPadding: EdgeInsets.zero,
+                                leading: Container(
+                                  padding: const EdgeInsets.all(8),
+                                  decoration: BoxDecoration(
+                                    color: _forest.withValues(alpha: 0.1),
+                                    borderRadius: BorderRadius.circular(12),
+                                  ),
+                                  child: const Icon(
+                                    Icons.add_location_alt_rounded,
+                                    color: _forest,
+                                  ),
                                 ),
-                                child: const Icon(Icons.add_location_alt_rounded, color: _forest),
+                                title: const Text(
+                                  'Ajouter un site touristique',
+                                  style: TextStyle(fontWeight: FontWeight.bold),
+                                ),
+                                subtitle: const Text(
+                                  'Publier un nouveau lieu sur la plateforme',
+                                ),
+                                trailing: const Icon(
+                                  Icons.chevron_right_rounded,
+                                ),
+                                onTap: _ouvrirAjoutSite,
                               ),
-                              title: const Text('Ajouter un site touristique', style: TextStyle(fontWeight: FontWeight.bold)),
-                              subtitle: const Text('Publier un nouveau lieu sur la plateforme'),
-                              trailing: const Icon(Icons.chevron_right_rounded),
-                              onTap: _ouvrirAjoutSite,
                             ),
                           ],
                           if (user.peutAjouterEvenement) ...[
                             if (user.peutAjouterSite) const Divider(),
-                            ListTile(
-                              contentPadding: EdgeInsets.zero,
-                              leading: Container(
-                                padding: const EdgeInsets.all(8),
-                                decoration: BoxDecoration(
-                                  color: _ocean.withValues(alpha: 0.1),
-                                  borderRadius: BorderRadius.circular(12),
+                            Material(
+                              color: Colors.transparent,
+                              child: ListTile(
+                                contentPadding: EdgeInsets.zero,
+                                leading: Container(
+                                  padding: const EdgeInsets.all(8),
+                                  decoration: BoxDecoration(
+                                    color: _ocean.withValues(alpha: 0.1),
+                                    borderRadius: BorderRadius.circular(12),
+                                  ),
+                                  child: const Icon(
+                                    Icons.event_available_rounded,
+                                    color: _ocean,
+                                  ),
                                 ),
-                                child: const Icon(Icons.event_available_rounded, color: _ocean),
+                                title: const Text(
+                                  'Ajouter un événement',
+                                  style: TextStyle(fontWeight: FontWeight.bold),
+                                ),
+                                subtitle: const Text(
+                                  'Créer une manifestation ou fête touristique',
+                                ),
+                                trailing: const Icon(
+                                  Icons.chevron_right_rounded,
+                                ),
+                                onTap: _ouvrirAjoutEvenement,
                               ),
-                              title: const Text('Ajouter un événement', style: TextStyle(fontWeight: FontWeight.bold)),
-                              subtitle: const Text('Créer une manifestation ou fête touristique'),
-                              trailing: const Icon(Icons.chevron_right_rounded),
-                              onTap: _ouvrirAjoutEvenement,
                             ),
                           ],
                         ],
@@ -377,7 +428,10 @@ class _ProfileViewState extends State<ProfileView> {
                             controller: _nomController,
                             decoration: InputDecoration(
                               labelText: 'Nom complet',
-                              prefixIcon: const Icon(Icons.person_outline_rounded, color: _forest),
+                              prefixIcon: const Icon(
+                                Icons.person_outline_rounded,
+                                color: _forest,
+                              ),
                               border: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(14),
                               ),
@@ -403,27 +457,41 @@ class _ProfileViewState extends State<ProfileView> {
                             children: [
                               Expanded(
                                 child: ChoiceChip(
-                                  label: const Center(child: Text('🇫🇷 Français')),
+                                  label: const Center(
+                                    child: Text('🇫🇷 Français'),
+                                  ),
                                   selected: _selectedLangue == 'fr',
-                                  selectedColor: _forest.withValues(alpha: 0.15),
+                                  selectedColor: _forest.withValues(
+                                    alpha: 0.15,
+                                  ),
                                   labelStyle: TextStyle(
-                                    color: _selectedLangue == 'fr' ? _forest : _ink,
+                                    color: _selectedLangue == 'fr'
+                                        ? _forest
+                                        : _ink,
                                     fontWeight: FontWeight.w700,
                                   ),
-                                  onSelected: (_) => setState(() => _selectedLangue = 'fr'),
+                                  onSelected: (_) =>
+                                      setState(() => _selectedLangue = 'fr'),
                                 ),
                               ),
                               const SizedBox(width: 10),
                               Expanded(
                                 child: ChoiceChip(
-                                  label: const Center(child: Text('🇬🇧 English')),
+                                  label: const Center(
+                                    child: Text('🇬🇧 English'),
+                                  ),
                                   selected: _selectedLangue == 'en',
-                                  selectedColor: _forest.withValues(alpha: 0.15),
+                                  selectedColor: _forest.withValues(
+                                    alpha: 0.15,
+                                  ),
                                   labelStyle: TextStyle(
-                                    color: _selectedLangue == 'en' ? _forest : _ink,
+                                    color: _selectedLangue == 'en'
+                                        ? _forest
+                                        : _ink,
                                     fontWeight: FontWeight.w700,
                                   ),
-                                  onSelected: (_) => setState(() => _selectedLangue = 'en'),
+                                  onSelected: (_) =>
+                                      setState(() => _selectedLangue = 'en'),
                                 ),
                               ),
                             ],
@@ -435,7 +503,9 @@ class _ProfileViewState extends State<ProfileView> {
                               onPressed: _isLoading ? null : _sauvegarderProfil,
                               style: FilledButton.styleFrom(
                                 backgroundColor: _forest,
-                                padding: const EdgeInsets.symmetric(vertical: 14),
+                                padding: const EdgeInsets.symmetric(
+                                  vertical: 14,
+                                ),
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(14),
                                 ),
@@ -468,7 +538,10 @@ class _ProfileViewState extends State<ProfileView> {
                     width: double.infinity,
                     child: OutlinedButton.icon(
                       onPressed: _deconnecter,
-                      icon: const Icon(Icons.logout_rounded, color: Colors.redAccent),
+                      icon: const Icon(
+                        Icons.logout_rounded,
+                        color: Colors.redAccent,
+                      ),
                       label: const Text(
                         'Se déconnecter',
                         style: TextStyle(
@@ -530,7 +603,10 @@ class _ProfileViewState extends State<ProfileView> {
               label: const Text('Se connecter / S’inscrire'),
               style: FilledButton.styleFrom(
                 backgroundColor: _forest,
-                padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 24,
+                  vertical: 14,
+                ),
               ),
             ),
           ],

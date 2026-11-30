@@ -3,8 +3,11 @@ const { str, int, timestamp } = db.sql;
 
 exports.getAllEvenements = async (req, res) => {
   try {
+    const langue = ['fr', 'en'].includes(req.query.lang)
+      ? req.query.lang
+      : 'fr';
     const rows = await db.rows(
-      `SELECT e.id_evenement AS id_evenement, e.id_site AS id_site, COALESCE(t.nom, 'Site touristique') AS nom_site, e.titre AS titre, e.description AS description, e.date_debut AS date_debut, e.date_fin AS date_fin FROM Evenements e LEFT JOIN Traductions_Sites t ON e.id_site = t.id_site AND t.code_langue = 'fr' ORDER BY e.date_debut ASC LIMIT 500`
+      `SELECT e.id_evenement AS id_evenement, e.id_site AS id_site, COALESCE(t.nom, tf.nom, 'Site touristique') AS nom_site, e.titre AS titre, e.description AS description, e.date_debut AS date_debut, e.date_fin AS date_fin FROM Evenements e LEFT JOIN Traductions_Sites t ON e.id_site = t.id_site AND t.code_langue = ${str(langue)} LEFT JOIN Traductions_Sites tf ON e.id_site = tf.id_site AND tf.code_langue = 'fr' ORDER BY e.date_debut ASC LIMIT 500`
     );
     let data = rows;
     if (req.query.avenir === '1') {

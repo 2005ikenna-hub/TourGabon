@@ -1,47 +1,72 @@
 const db = require('../config/xmlforge');
-const { str, int, nowTs } = db.sql;
+const { int, str } = db.sql;
 
-const SELECT = `SELECT a.id_avis AS id_avis, a.note AS note, a.commentaire AS commentaire, a.date_publication AS date_publication, a.id_site AS id_site, a.id_evenement AS id_evenement, u.nom AS nom_utilisateur FROM Avis a INNER JOIN Utilisateurs u ON a.id_utilisateur = u.id_utilisateur`;
+function positiveId(value) {
+  return /^\d+$/.test(String(value)) && Number(value) > 0;
+}
 
 exports.getAvisBySite = async (req, res) => {
+  if (!positiveId(req.params.id_site)) {
+    return res.status(400).json({ success: false, message: 'Identifiant de site invalide' });
+  }
   try {
-    const rows = await db.rows(`${SELECT} WHERE a.id_site = ${int(req.params.id_site)} ORDER BY a.date_publication DESC LIMIT 200`);
-    res.status(200).json({ success: true, data: rows });
+    const rows = await db.rows(
+      `SELECT * FROM Avis WHERE id_site = ${int(req.params.id_site)} ORDER BY id_avis DESC LIMIT 500`,
+    );
+    return res.status(200).json({ success: true, data: rows });
   } catch (error) {
-    res.status(500).json({ success: false, error: error.message });
+    return res.status(500).json({ success: false, error: error.message });
   }
 };
 
 exports.getAvisByEvenement = async (req, res) => {
+  if (!positiveId(req.params.id_evenement)) {
+    return res.status(400).json({ success: false, message: 'Identifiant d’événement invalide' });
+  }
   try {
-    const rows = await db.rows(`${SELECT} WHERE a.id_evenement = ${int(req.params.id_evenement)} ORDER BY a.date_publication DESC LIMIT 200`);
-    res.status(200).json({ success: true, data: rows });
+    const rows = await db.rows(
+      `SELECT * FROM Avis WHERE id_evenement = ${int(req.params.id_evenement)} ORDER BY id_avis DESC LIMIT 500`,
+    );
+    return res.status(200).json({ success: true, data: rows });
   } catch (error) {
-    res.status(500).json({ success: false, error: error.message });
+    return res.status(500).json({ success: false, error: error.message });
   }
 };
 
-// L'auteur est l'utilisateur identifié par le jeton (jamais une valeur envoyée par le client)
 exports.ajouterAvis = async (req, res) => {
+  const { id_site, id_evenement, note, commentaire = '' } = req.body;
+  const hasSite = id_site !== undefined && id_site !== null;
+  const hasEvent = id_evenement !== undefined && id_evenement !== null;
+  const rating = Number(note);
+
+  if (hasSite === hasEvent || !positiveId(hasSite ? id_site : id_evenement)) {
+    return res.status(400).json({
+      success: false,
+      message: 'Un identifiant de site ou d’événement valide est requis',
+    });
+  }
+  if (!Number.isInteger(rating) || rating < 1 || rating > 5) {
+    return res.status(400).json({
+      success: false,
+      message: 'La note doit être comprise entre 1 et 5',
+    });
+  }
+  if (typeof commentaire !== 'string') {
+    return res.status(400).json({ success: false, message: 'Le commentaire doit être un texte' });
+  }
+
   try {
-    const { id_site, id_evenement, note, commentaire } = req.body;
-    const hasSite = id_site !== undefined && id_site !== null;
-    const hasEvent = id_evenement !== undefined && id_evenement !== null;
-    if (hasSite === hasEvent) {
-      return res.status(400).json({ success: false, message: 'Un avis porte sur un site OU sur un événement' });
-    }
-    const n = Number(note);
-    if (!Number.isInteger(n) || n < 1 || n > 5) {
-      return res.status(400).json({ success: false, message: 'La note doit être un entier de 1 à 5' });
-    }
-    if (!commentaire || !String(commentaire).trim()) {
-      return res.status(400).json({ success: false, message: 'Commentaire requis' });
-    }
-    const r = await db.query(
-      `INSERT INTO Avis (note, commentaire, date_publication, id_utilisateur, id_site, id_evenement) VALUES (${n}, ${str(String(commentaire).trim())}, ${nowTs()}, ${int(req.user.id)}, ${hasSite ? int(id_site) : 'NULL'}, ${hasEvent ? int(id_evenement) : 'NULL'})`
+    const values = hasSite
+      ? `${int(id_site)}, NULL, ${int(req.user.id)}, ${int(rating)}, ${str(commentaire)}`
+      : `NULL, ${int(id_evenement)}, ${int(req.user.id)}, ${int(rating)}, ${str(commentaire)}`;
+    const result = await db.query(
+      `INSERT INTO Avis (id_site, id_evenement, id_utilisateur, note, commentaire) VALUES (${values})`,
     );
-    res.status(201).json({ success: true, message: 'Avis ajouté avec succès', id_avis: r.row?.id_avis });
+    return res.status(201).json({
+      success: true,
+      data: result.row ?? result,
+    });
   } catch (error) {
-    res.status(500).json({ success: false, error: error.message });
+    return res.status(500).json({ success: false, error: error.message });
   }
 };
