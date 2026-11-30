@@ -4,6 +4,6 @@ const evenementController = require('../controllers/evenementController');
 const { requireAuth, requireType } = require('../middleware/auth');
 
 router.get('/', evenementController.getAllEvenements);
-router.post('/', requireAuth, requireType('Admin', 'Local'), evenementController.ajouterEvenement);
+router.post('/', requireAuth, requireType('Admin', 'Influenceur', 'Local'), evenementController.ajouterEvenement);
 
 module.exports = router;

@@ -17,6 +17,30 @@ class SiteRepository implements SiteCatalog {
         .map((json) => SiteTouristique.fromJson(json as Map<String, dynamic>))
         .toList();
   }
+
+  @override
+  Future<void> creerSite({
+    required String nomFr,
+    required String descriptionFr,
+    required String categorie,
+    required double latitude,
+    required double longitude,
+    required String urlPhotos,
+  }) async {
+    await _api.post('/api/sites', {
+      'nom_fr': nomFr,
+      'description_fr': descriptionFr,
+      'categorie': categorie,
+      'latitude': latitude,
+      'longitude': longitude,
+      'url_photos': urlPhotos,
+    });
+  }
+
+  @override
+  Future<void> supprimerSite(String id) async {
+    await _api.delete('/api/sites/$id');
+  }
 }
 
 /// Utilise l'API et, si elle est injoignable, le catalogue de secours.
@@ -35,5 +59,44 @@ class SiteCatalogAvecSecours implements SiteCatalog {
       // API injoignable : on bascule sur les données locales
     }
     return _secours.obtenirSitesParLangue(codeLangue);
+  }
+
+  @override
+  Future<void> creerSite({
+    required String nomFr,
+    required String descriptionFr,
+    required String categorie,
+    required double latitude,
+    required double longitude,
+    required String urlPhotos,
+  }) async {
+    try {
+      await _principal.creerSite(
+        nomFr: nomFr,
+        descriptionFr: descriptionFr,
+        categorie: categorie,
+        latitude: latitude,
+        longitude: longitude,
+        urlPhotos: urlPhotos,
+      );
+    } catch (_) {
+      await _secours.creerSite(
+        nomFr: nomFr,
+        descriptionFr: descriptionFr,
+        categorie: categorie,
+        latitude: latitude,
+        longitude: longitude,
+        urlPhotos: urlPhotos,
+      );
+    }
+  }
+
+  @override
+  Future<void> supprimerSite(String id) async {
+    try {
+      await _principal.supprimerSite(id);
+    } catch (_) {
+      await _secours.supprimerSite(id);
+    }
   }
 }

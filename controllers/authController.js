@@ -3,7 +3,7 @@ const db = require('../config/xmlforge');
 const { str, int } = db.sql;
 const { signToken } = require('../middleware/auth');
 
-const TYPES_PUBLICS = ['Local', 'Étranger'];
+const TYPES_PUBLICS = ['Local', 'Étranger', 'Influenceur'];
 const LANGUES = ['fr', 'en'];
 
 const profil = (u) => ({

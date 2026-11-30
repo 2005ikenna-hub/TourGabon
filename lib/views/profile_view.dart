@@ -2,7 +2,13 @@
 import 'package:flutter/material.dart';
 
 import '../controllers/auth_controller.dart';
+import '../controllers/site_controller.dart';
+import '../models/repositories/evenement_repository.dart';
 import '../models/repositories/site_catalog.dart';
+import '../models/repositories/utilisateur_repository.dart';
+import 'add_evenement_dialog.dart';
+import 'add_site_dialog.dart';
+import 'admin_users_dialog.dart';
 import 'login_view.dart';
 
 class ProfileView extends StatefulWidget {
@@ -82,6 +88,96 @@ class _ProfileViewState extends State<ProfileView> {
     );
   }
 
+  Future<void> _ouvrirAjoutSite() async {
+    final res = await showDialog<bool>(
+      context: context,
+      builder: (_) => AddSiteDialog(
+        siteController: SiteController(widget.siteCatalog, langue: widget.authController.langue),
+      ),
+    );
+    if (res == true && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Nouveau site touristique ajouté avec succès !')),
+      );
+    }
+  }
+
+  Future<void> _ouvrirAjoutEvenement() async {
+    final sites = await widget.siteCatalog.obtenirSitesParLangue(widget.authController.langue);
+    if (!mounted) return;
+    final res = await showDialog<bool>(
+      context: context,
+      builder: (_) => AddEvenementDialog(
+        sites: sites,
+        evenementRepository: EvenementRepository(),
+      ),
+    );
+    if (res == true && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Événement créé avec succès !')),
+      );
+    }
+  }
+
+  Future<void> _ouvrirGestionUtilisateurs() async {
+    await showDialog<void>(
+      context: context,
+      builder: (_) => AdminUsersDialog(
+        utilisateurRepository: UtilisateurRepository(),
+      ),
+    );
+  }
+
+  Widget _buildBadgeRole() {
+    final user = widget.authController.utilisateur;
+    if (user == null) return const SizedBox.shrink();
+
+    Color bg;
+    Color fg;
+    IconData icon;
+    String text;
+
+    if (user.estAdmin) {
+      bg = const Color(0xFFFDE8E8);
+      fg = const Color(0xFFC82333);
+      icon = Icons.admin_panel_settings_rounded;
+      text = 'Administrateur';
+    } else if (user.estInfluenceur) {
+      bg = const Color(0xFFFEF3C7);
+      fg = const Color(0xFFB45309);
+      icon = Icons.star_rounded;
+      text = 'Influenceur ⭐';
+    } else {
+      bg = const Color(0xFFE5F1E9);
+      fg = _forest;
+      icon = Icons.person_pin_rounded;
+      text = 'Voyageur ${user.type}';
+    }
+
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+      decoration: BoxDecoration(
+        color: bg,
+        borderRadius: BorderRadius.circular(18),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 16, color: fg),
+          const SizedBox(width: 6),
+          Text(
+            text,
+            style: TextStyle(
+              color: fg,
+              fontSize: 12,
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final user = widget.authController.utilisateur;
@@ -121,7 +217,11 @@ class _ProfileViewState extends State<ProfileView> {
                       children: [
                         CircleAvatar(
                           radius: 42,
-                          backgroundColor: _forest,
+                          backgroundColor: user.estAdmin
+                              ? const Color(0xFFC82333)
+                              : user.estInfluenceur
+                                  ? const Color(0xFFD97706)
+                                  : _forest,
                           child: Text(
                             user.nom.isNotEmpty ? user.nom[0].toUpperCase() : 'U',
                             style: const TextStyle(
@@ -146,45 +246,104 @@ class _ProfileViewState extends State<ProfileView> {
                           style: const TextStyle(color: _muted, fontSize: 13),
                         ),
                         const SizedBox(height: 12),
-                        // Badge du Type de profil
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 14,
-                            vertical: 6,
+                        _buildBadgeRole(),
+                      ],
+                    ),
+                  ),
+
+                  // Section Rôles et Actions d'ajout (Admin, Influenceur, Local)
+                  if (user.peutGererUtilisateurs || user.peutAjouterSite || user.peutAjouterEvenement) ...[
+                    const SizedBox(height: 20),
+                    Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.all(22),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(24),
+                        boxShadow: [
+                          BoxShadow(
+                            color: _ink.withValues(alpha: 0.06),
+                            blurRadius: 18,
+                            offset: const Offset(0, 6),
                           ),
-                          decoration: BoxDecoration(
-                            color: user.estAdmin
-                                ? const Color(0xFFFDE8E8)
-                                : const Color(0xFFE5F1E9),
-                            borderRadius: BorderRadius.circular(18),
-                          ),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
+                        ],
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Row(
                             children: [
-                              Icon(
-                                user.estAdmin
-                                    ? Icons.admin_panel_settings_rounded
-                                    : Icons.person_pin_rounded,
-                                size: 16,
-                                color: user.estAdmin ? const Color(0xFFC82333) : _forest,
-                              ),
-                              const SizedBox(width: 6),
+                              Icon(Icons.admin_panel_settings_outlined, color: _forest),
+                              SizedBox(width: 8),
                               Text(
-                                user.estAdmin
-                                    ? 'Administrateur'
-                                    : 'Voyageur ${user.type}',
+                                'Espace de Gestion & Contenu',
                                 style: TextStyle(
-                                  color: user.estAdmin ? const Color(0xFFC82333) : _forest,
-                                  fontSize: 12,
+                                  color: _ink,
+                                  fontSize: 16,
                                   fontWeight: FontWeight.w800,
                                 ),
                               ),
                             ],
                           ),
-                        ),
-                      ],
+                          const SizedBox(height: 14),
+                          if (user.peutGererUtilisateurs) ...[
+                            ListTile(
+                              contentPadding: EdgeInsets.zero,
+                              leading: Container(
+                                padding: const EdgeInsets.all(8),
+                                decoration: BoxDecoration(
+                                  color: Colors.purple.withValues(alpha: 0.1),
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                                child: const Icon(Icons.manage_accounts_rounded, color: Colors.purple),
+                              ),
+                              title: const Text('Gérer les utilisateurs', style: TextStyle(fontWeight: FontWeight.bold)),
+                              subtitle: const Text('Ajouter, modifier les rôles (Influenceur, Admin...) ou supprimer'),
+                              trailing: const Icon(Icons.chevron_right_rounded),
+                              onTap: _ouvrirGestionUtilisateurs,
+                            ),
+                            const Divider(),
+                          ],
+                          if (user.peutAjouterSite) ...[
+                            ListTile(
+                              contentPadding: EdgeInsets.zero,
+                              leading: Container(
+                                padding: const EdgeInsets.all(8),
+                                decoration: BoxDecoration(
+                                  color: _forest.withValues(alpha: 0.1),
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                                child: const Icon(Icons.add_location_alt_rounded, color: _forest),
+                              ),
+                              title: const Text('Ajouter un site touristique', style: TextStyle(fontWeight: FontWeight.bold)),
+                              subtitle: const Text('Publier un nouveau lieu sur la plateforme'),
+                              trailing: const Icon(Icons.chevron_right_rounded),
+                              onTap: _ouvrirAjoutSite,
+                            ),
+                          ],
+                          if (user.peutAjouterEvenement) ...[
+                            if (user.peutAjouterSite) const Divider(),
+                            ListTile(
+                              contentPadding: EdgeInsets.zero,
+                              leading: Container(
+                                padding: const EdgeInsets.all(8),
+                                decoration: BoxDecoration(
+                                  color: _ocean.withValues(alpha: 0.1),
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                                child: const Icon(Icons.event_available_rounded, color: _ocean),
+                              ),
+                              title: const Text('Ajouter un événement', style: TextStyle(fontWeight: FontWeight.bold)),
+                              subtitle: const Text('Créer une manifestation ou fête touristique'),
+                              trailing: const Icon(Icons.chevron_right_rounded),
+                              onTap: _ouvrirAjoutEvenement,
+                            ),
+                          ],
+                        ],
+                      ),
                     ),
-                  ),
+                  ],
+
                   const SizedBox(height: 20),
                   // Formulaire de modification du profil
                   Container(

@@ -71,6 +71,15 @@ class ApiClient {
     );
   }
 
+  Future<dynamic> delete(String chemin) async {
+    final uri = Uri.parse('$baseUrl$chemin');
+    return _traiter(
+      () => http
+          .delete(uri, headers: _headers)
+          .timeout(const Duration(seconds: 10)),
+    );
+  }
+
   Future<dynamic> _traiter(Future<http.Response> Function() requete) async {
     final http.Response reponse;
     try {

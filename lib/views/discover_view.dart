@@ -6,7 +6,11 @@ import 'package:video_player/video_player.dart';
 
 import '../controllers/auth_controller.dart';
 import '../controllers/site_controller.dart';
+import '../models/repositories/evenement_repository.dart';
 import '../models/site_touristique.dart';
+import 'add_evenement_dialog.dart';
+import 'add_site_dialog.dart';
+import 'evenements_view.dart';
 import 'gabon_map_view.dart';
 import 'profile_view.dart';
 
@@ -106,18 +110,100 @@ class _DiscoverViewState extends State<DiscoverView> {
     });
   }
 
+  Future<void> _ouvrirAjoutSite() async {
+    final res = await showDialog<bool>(
+      context: context,
+      builder: (_) => AddSiteDialog(siteController: widget.controller),
+    );
+    if (res == true && mounted) {
+      _chargerSites();
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Site touristique ajouté avec succès !')),
+      );
+    }
+  }
+
+  Future<void> _ouvrirAjoutEvenement() async {
+    final res = await showDialog<bool>(
+      context: context,
+      builder: (_) => AddEvenementDialog(
+        sites: _sites,
+        evenementRepository: EvenementRepository(),
+      ),
+    );
+    if (res == true && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Événement créé avec succès !')),
+      );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
+    final user = widget.authController?.utilisateur;
+    final peutAjouterSite = user?.peutAjouterSite ?? false;
+    final peutAjouterEvenement = user?.peutAjouterEvenement ?? false;
+
     return Scaffold(
       body: SafeArea(
-        child: _selectedTabIndex == 2
+        child: _selectedTabIndex == 3
             ? const GabonMapView()
-            : _isLoading
-            ? const Center(child: CircularProgressIndicator())
-            : _hasError
-            ? _buildErreur()
-            : _buildCatalogue(),
+            : _selectedTabIndex == 1
+                ? EvenementsView(
+                    evenementRepository: EvenementRepository(),
+                    authController: widget.authController,
+                  )
+                : _isLoading
+                    ? const Center(child: CircularProgressIndicator())
+                    : _hasError
+                        ? _buildErreur()
+                        : _buildCatalogue(),
       ),
+      floatingActionButton: (peutAjouterSite || peutAjouterEvenement) && (_selectedTabIndex == 0 || _selectedTabIndex == 1)
+          ? FloatingActionButton.extended(
+              onPressed: () {
+                showModalBottomSheet<void>(
+                  context: context,
+                  shape: const RoundedRectangleBorder(
+                    borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+                  ),
+                  builder: (ctx) => SafeArea(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 16),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          if (peutAjouterSite)
+                            ListTile(
+                              leading: const Icon(Icons.add_location_alt_rounded, color: _forest),
+                              title: const Text('Ajouter un site touristique', style: TextStyle(fontWeight: FontWeight.bold)),
+                              subtitle: const Text('Publier un nouveau lieu sur la carte/catalogue'),
+                              onTap: () {
+                                Navigator.of(ctx).pop();
+                                _ouvrirAjoutSite();
+                              },
+                            ),
+                          if (peutAjouterEvenement)
+                            ListTile(
+                              leading: const Icon(Icons.event_available_rounded, color: _ocean),
+                              title: const Text('Ajouter un événement', style: TextStyle(fontWeight: FontWeight.bold)),
+                              subtitle: const Text('Publier une manifestation ou activité'),
+                              onTap: () {
+                                Navigator.of(ctx).pop();
+                                _ouvrirAjoutEvenement();
+                              },
+                            ),
+                        ],
+                      ),
+                    ),
+                  ),
+                );
+              },
+              backgroundColor: _forest,
+              icon: const Icon(Icons.add_rounded, color: Colors.white),
+              label: const Text('Publier', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+            )
+          : null,
       bottomNavigationBar: NavigationBar(
         elevation: 8,
         backgroundColor: _canvas,
@@ -125,7 +211,7 @@ class _DiscoverViewState extends State<DiscoverView> {
         onDestinationSelected: (index) {
           setState(() {
             _selectedTabIndex = index;
-            _showFavorites = index == 1;
+            _showFavorites = index == 2;
           });
         },
         destinations: const [
@@ -133,6 +219,11 @@ class _DiscoverViewState extends State<DiscoverView> {
             icon: Icon(Icons.explore_outlined),
             selectedIcon: Icon(Icons.explore),
             label: 'Explorer',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.event_seat_outlined),
+            selectedIcon: Icon(Icons.event_seat_rounded),
+            label: 'Événements',
           ),
           NavigationDestination(
             icon: Icon(Icons.favorite_outline),

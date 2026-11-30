@@ -13,6 +13,28 @@ class SiteController {
     return _catalog.obtenirSitesParLangue(langue);
   }
 
+  Future<void> ajouterSite({
+    required String nomFr,
+    required String descriptionFr,
+    required String categorie,
+    required double latitude,
+    required double longitude,
+    required String urlPhotos,
+  }) {
+    return _catalog.creerSite(
+      nomFr: nomFr,
+      descriptionFr: descriptionFr,
+      categorie: categorie,
+      latitude: latitude,
+      longitude: longitude,
+      urlPhotos: urlPhotos,
+    );
+  }
+
+  Future<void> supprimerSite(String id) {
+    return _catalog.supprimerSite(id);
+  }
+
   List<SiteTouristique> filtrerSites(
     List<SiteTouristique> sites, {
     String recherche = '',

@@ -178,4 +178,17 @@ class DemoSiteCatalog implements SiteCatalog {
   Future<List<SiteTouristique>> obtenirSitesParLangue(String codeLangue) async {
     return _sites;
   }
+
+  @override
+  Future<void> creerSite({
+    required String nomFr,
+    required String descriptionFr,
+    required String categorie,
+    required double latitude,
+    required double longitude,
+    required String urlPhotos,
+  }) async {}
+
+  @override
+  Future<void> supprimerSite(String id) async {}
 }

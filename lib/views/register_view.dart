@@ -257,32 +257,40 @@ class _RegisterViewState extends State<RegisterView> {
                               ),
                             ),
                             const SizedBox(height: 6),
-                            Row(
+                            Wrap(
+                              spacing: 8,
+                              runSpacing: 8,
                               children: [
-                                Expanded(
-                                  child: ChoiceChip(
-                                    label: const Center(child: Text('Local (Gabon)')),
-                                    selected: _selectedType == 'Local',
-                                    selectedColor: _gabonGreen.withValues(alpha: 0.15),
-                                    labelStyle: TextStyle(
-                                      color: _selectedType == 'Local' ? _gabonGreen : _ink,
-                                      fontWeight: FontWeight.w700,
-                                    ),
-                                    onSelected: (_) => setState(() => _selectedType = 'Local'),
+                                ChoiceChip(
+                                  label: const Text('Local (Gabon)'),
+                                  selected: _selectedType == 'Local',
+                                  selectedColor: _gabonGreen.withValues(alpha: 0.15),
+                                  labelStyle: TextStyle(
+                                    color: _selectedType == 'Local' ? _gabonGreen : _ink,
+                                    fontWeight: FontWeight.w700,
                                   ),
+                                  onSelected: (_) => setState(() => _selectedType = 'Local'),
                                 ),
-                                const SizedBox(width: 10),
-                                Expanded(
-                                  child: ChoiceChip(
-                                    label: const Center(child: Text('Étranger')),
-                                    selected: _selectedType == 'Étranger',
-                                    selectedColor: _gabonGreen.withValues(alpha: 0.15),
-                                    labelStyle: TextStyle(
-                                      color: _selectedType == 'Étranger' ? _gabonGreen : _ink,
-                                      fontWeight: FontWeight.w700,
-                                    ),
-                                    onSelected: (_) => setState(() => _selectedType = 'Étranger'),
+                                ChoiceChip(
+                                  label: const Text('Étranger'),
+                                  selected: _selectedType == 'Étranger',
+                                  selectedColor: _gabonGreen.withValues(alpha: 0.15),
+                                  labelStyle: TextStyle(
+                                    color: _selectedType == 'Étranger' ? _gabonGreen : _ink,
+                                    fontWeight: FontWeight.w700,
                                   ),
+                                  onSelected: (_) => setState(() => _selectedType = 'Étranger'),
+                                ),
+                                ChoiceChip(
+                                  avatar: const Icon(Icons.star_rounded, size: 16, color: Color(0xFFD97706)),
+                                  label: const Text('Influenceur'),
+                                  selected: _selectedType == 'Influenceur',
+                                  selectedColor: const Color(0xFFFEF3C7),
+                                  labelStyle: TextStyle(
+                                    color: _selectedType == 'Influenceur' ? const Color(0xFFB45309) : _ink,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                  onSelected: (_) => setState(() => _selectedType = 'Influenceur'),
                                 ),
                               ],
                             ),

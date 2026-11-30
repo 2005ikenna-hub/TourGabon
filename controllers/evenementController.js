@@ -4,11 +4,10 @@ const { str, int, timestamp } = db.sql;
 exports.getAllEvenements = async (req, res) => {
   try {
     const rows = await db.rows(
-      `SELECT e.id_evenement AS id_evenement, e.id_site AS id_site, t.nom AS nom_site, e.titre AS titre, e.description AS description, e.date_debut AS date_debut, e.date_fin AS date_fin FROM Evenements e INNER JOIN Traductions_Sites t ON e.id_site = t.id_site WHERE t.code_langue = 'fr' ORDER BY e.date_debut ASC LIMIT 500`
+      `SELECT e.id_evenement AS id_evenement, e.id_site AS id_site, COALESCE(t.nom, 'Site touristique') AS nom_site, e.titre AS titre, e.description AS description, e.date_debut AS date_debut, e.date_fin AS date_fin FROM Evenements e LEFT JOIN Traductions_Sites t ON e.id_site = t.id_site AND t.code_langue = 'fr' ORDER BY e.date_debut ASC LIMIT 500`
     );
     let data = rows;
     if (req.query.avenir === '1') {
-      // événements en cours ou à venir (le filtre par date est fait ici : XMLForge n'a pas de fonctions de date)
       const maintenant = new Date().toISOString().replace('T', ' ').slice(0, 19);
       data = rows.filter((e) => String(e.date_fin) >= maintenant);
     }
@@ -18,7 +17,7 @@ exports.getAllEvenements = async (req, res) => {
   }
 };
 
-// Réservé aux comptes Admin et Local ; le créateur est l'utilisateur du jeton
+// Réservé aux comptes Admin, Influenceur et Local
 exports.ajouterEvenement = async (req, res) => {
   try {
     const { titre, description, date_debut, date_fin, id_site } = req.body;
@@ -30,8 +29,9 @@ exports.ajouterEvenement = async (req, res) => {
     if (fin < debut) {
       return res.status(400).json({ success: false, message: 'La date de fin précède la date de début' });
     }
+    const userId = req.user?.id || 1;
     const r = await db.query(
-      `INSERT INTO Evenements (id_site, titre, description, date_debut, date_fin, id_createur) VALUES (${int(id_site)}, ${str(titre)}, ${str(description)}, ${debut}, ${fin}, ${int(req.user.id)})`
+      `INSERT INTO Evenements (id_site, titre, description, date_debut, date_fin, id_createur) VALUES (${int(id_site)}, ${str(titre)}, ${str(description)}, ${debut}, ${fin}, ${int(userId)})`
     );
     res.status(201).json({ success: true, message: 'Événement ajouté avec succès', id_evenement: r.row?.id_evenement });
   } catch (error) {

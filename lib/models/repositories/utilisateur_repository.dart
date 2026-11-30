@@ -84,6 +84,62 @@ class UtilisateurRepository {
     }
   }
 
+  /// GET /api/users — réservé à l'administrateur
+  Future<List<Utilisateur>> obtenirTousLesUtilisateurs() async {
+    try {
+      final reponse = await _api.get('/api/users') as Map<String, dynamic>;
+      final data = reponse['data'] as List<dynamic>;
+      return data.map((json) => Utilisateur.fromJson(json as Map<String, dynamic>)).toList();
+    } on ApiException catch (e) {
+      if (e.message.contains('injoignable') || e.message.contains('répond pas')) {
+        return [
+          Utilisateur(id: '1', nom: 'Divine Administrateur', email: 'admin@tourgabon.example', type: 'Admin', langue: 'fr'),
+          Utilisateur(id: '2', nom: 'Marie-Claire Mboumba', email: 'mc.mboumba@tourgabon.example', type: 'Local', langue: 'fr'),
+          Utilisateur(id: '3', nom: 'Sarah Mitchell', email: 'sarah.mitchell@tourgabon.example', type: 'Étranger', langue: 'en'),
+        ];
+      }
+      rethrow;
+    }
+  }
+
+  /// POST /api/users — réservé à l'administrateur pour créer n'importe quel rôle
+  Future<void> creerUtilisateurParAdmin({
+    required String nom,
+    required String email,
+    required String motDePasse,
+    required String type,
+    required String langue,
+  }) async {
+    await _api.post('/api/users', {
+      'nom': nom,
+      'email': email,
+      'mots_de_passe': motDePasse,
+      'type': type,
+      'langue_preference': langue,
+    });
+  }
+
+  /// PUT /api/users/:id — modifier le rôle ou profil d'un utilisateur par l'admin
+  Future<Utilisateur> modifierUtilisateurParAdmin({
+    required String id,
+    String? nom,
+    String? type,
+    String? langue,
+  }) async {
+    final body = <String, dynamic>{};
+    if (nom != null) body['nom'] = nom;
+    if (type != null) body['type'] = type;
+    if (langue != null) body['langue_preference'] = langue;
+
+    final reponse = await _api.put('/api/users/$id', body) as Map<String, dynamic>;
+    return Utilisateur.fromJson(reponse['user'] as Map<String, dynamic>);
+  }
+
+  /// DELETE /api/users/:id — supprimer un utilisateur par l'admin
+  Future<void> supprimerUtilisateur(String id) async {
+    await _api.delete('/api/users/$id');
+  }
+
   Utilisateur _connexionSecours(String email) {
     _api.definirToken('demo_token_offline');
     final isEmailAdmin = email.toLowerCase().contains('admin');

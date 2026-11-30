@@ -3,7 +3,7 @@ class Utilisateur {
   final String id;
   final String nom;
   final String email;
-  final String type; // 'Étranger', 'Local' ou 'Admin'
+  final String type; // 'Étranger', 'Local', 'Influenceur' ou 'Admin'
   final String langue; // code de langue : 'fr' ou 'en'
 
   Utilisateur({
@@ -15,6 +15,14 @@ class Utilisateur {
   });
 
   bool get estAdmin => type == 'Admin';
+  bool get estInfluenceur => type == 'Influenceur';
+  bool get estLocal => type == 'Local';
+  bool get estEtranger => type == 'Étranger';
+
+  /// Droits d'accès et d'action
+  bool get peutAjouterSite => estAdmin || estInfluenceur;
+  bool get peutAjouterEvenement => estAdmin || estInfluenceur || estLocal;
+  bool get peutGererUtilisateurs => estAdmin;
 
   factory Utilisateur.fromJson(Map<String, dynamic> json) {
     return Utilisateur(
