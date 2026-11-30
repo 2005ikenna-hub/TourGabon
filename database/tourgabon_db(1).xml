@@ -1,0 +1,802 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<database name="tourgabon_db" uuid="f1bd82dd-b64f-483f-a410-b67c75130abf" description="Import SQL" comment="" status="ACTIVE" scope="COMMON" version="10" generator="XMLForge" created_at="2026-11-11T00:58:09.221610" author="" internal_id="188" owner_id="1">
+  <table name="Utilisateurs" uuid="4cd81d6b-cdb9-473f-8fa3-9fe11df0ffa1" description="" comment="" protected="false" archived="false" status="ACTIVE" internal_id="189">
+    <columns>
+      <column name="id_utilisateur" type="INT" length="-" nullable="false" primary_key="true" foreign_key="false" unique="false" auto_increment="true" index="false" uuid="185039c0-971f-424b-b678-84a7a296a058" status="ACTIVE" internal_id="190" on_delete="NO ACTION" on_update="NO ACTION" next_auto_increment="3"/>
+      <column name="nom" type="VARCHAR" length="100" nullable="false" primary_key="false" foreign_key="false" unique="false" auto_increment="false" index="false" uuid="acdab594-9b03-4e06-b6bb-c41a1fa4bfad" status="ACTIVE" internal_id="191" on_delete="NO ACTION" on_update="NO ACTION"/>
+      <column name="email" type="VARCHAR" length="150" nullable="false" primary_key="false" foreign_key="false" unique="true" auto_increment="false" index="false" uuid="c4df4294-8477-43f0-a1a3-15183cff5650" status="ACTIVE" internal_id="192" on_delete="NO ACTION" on_update="NO ACTION"/>
+      <column name="mots_de_passe" type="VARCHAR" length="255" nullable="false" primary_key="false" foreign_key="false" unique="false" auto_increment="false" index="false" uuid="74f3c830-887d-40a8-bce5-e945345b9f77" status="ACTIVE" internal_id="193" on_delete="NO ACTION" on_update="NO ACTION"/>
+      <column name="type" type="VARCHAR" length="20" nullable="false" primary_key="false" foreign_key="false" unique="false" auto_increment="false" index="false" uuid="5451ed71-4827-444f-b228-2096805d4323" status="ACTIVE" internal_id="194" on_delete="NO ACTION" on_update="NO ACTION" default="Local"/>
+      <column name="langue_preference" type="VARCHAR" length="20" nullable="false" primary_key="false" foreign_key="false" unique="false" auto_increment="false" index="false" uuid="622a88ea-4eb1-45e0-9990-b38863669161" status="ACTIVE" internal_id="195" on_delete="NO ACTION" on_update="NO ACTION" default="fr"/>
+    </columns>
+    <rows>
+      <row uuid="cac441dc-63a6-4986-8768-f3821ae4953c" internal_id="196">
+        <cell column="nom">Divine Administrateur</cell>
+        <cell column="email">admin@tourgabon.example</cell>
+        <cell column="mots_de_passe">$2b$12$hrRyxvDGxNYKlY./X6gb0.hPEf26tREtW7z.BL.wkXjZO69i9OVM6</cell>
+        <cell column="type">Admin</cell>
+        <cell column="langue_preference">fr</cell>
+      </row>
+      <row uuid="f9de8bbd-4eb9-407e-9b40-19882a88b57a" internal_id="197">
+        <cell column="nom">Marie-Claire Mboumba</cell>
+        <cell column="email">mc.mboumba@tourgabon.example</cell>
+        <cell column="mots_de_passe">$2b$12$hrRyxvDGxNYKlY./X6gb0.hPEf26tREtW7z.BL.wkXjZO69i9OVM6</cell>
+        <cell column="type">Local</cell>
+        <cell column="langue_preference">fr</cell>
+      </row>
+      <row uuid="e3310dd2-5f49-4496-9ef4-3bdfd7e25d56" internal_id="198">
+        <cell column="nom">Landry Nguema Obame</cell>
+        <cell column="email">landry.nguema@tourgabon.example</cell>
+        <cell column="mots_de_passe">$2b$12$hrRyxvDGxNYKlY./X6gb0.hPEf26tREtW7z.BL.wkXjZO69i9OVM6</cell>
+        <cell column="type">Local</cell>
+        <cell column="langue_preference">fr</cell>
+      </row>
+      <row uuid="f64c4abf-2329-4b6d-ac18-68ca6be03657" internal_id="199">
+        <cell column="nom">Estelle Moussavou</cell>
+        <cell column="email">estelle.moussavou@tourgabon.example</cell>
+        <cell column="mots_de_passe">$2b$12$hrRyxvDGxNYKlY./X6gb0.hPEf26tREtW7z.BL.wkXjZO69i9OVM6</cell>
+        <cell column="type">Local</cell>
+        <cell column="langue_preference">fr</cell>
+      </row>
+      <row uuid="9110d77e-3019-401a-9e81-f46df4f57c52" internal_id="200">
+        <cell column="nom">Brice Ondo Mintsa</cell>
+        <cell column="email">brice.ondo@tourgabon.example</cell>
+        <cell column="mots_de_passe">$2b$12$hrRyxvDGxNYKlY./X6gb0.hPEf26tREtW7z.BL.wkXjZO69i9OVM6</cell>
+        <cell column="type">Local</cell>
+        <cell column="langue_preference">fr</cell>
+      </row>
+      <row uuid="1580d7dc-c140-4ace-b5a1-63667f65c9c3" internal_id="201">
+        <cell column="nom">Prisca Ntoutoume</cell>
+        <cell column="email">prisca.ntoutoume@tourgabon.example</cell>
+        <cell column="mots_de_passe">$2b$12$hrRyxvDGxNYKlY./X6gb0.hPEf26tREtW7z.BL.wkXjZO69i9OVM6</cell>
+        <cell column="type">Local</cell>
+        <cell column="langue_preference">fr</cell>
+      </row>
+      <row uuid="2279680a-9ed5-46a9-bd2c-0299f8ba99eb" internal_id="202">
+        <cell column="nom">Hervé Boussougou</cell>
+        <cell column="email">herve.boussougou@tourgabon.example</cell>
+        <cell column="mots_de_passe">$2b$12$hrRyxvDGxNYKlY./X6gb0.hPEf26tREtW7z.BL.wkXjZO69i9OVM6</cell>
+        <cell column="type">Local</cell>
+        <cell column="langue_preference">fr</cell>
+      </row>
+      <row uuid="ef30dc7c-7595-4cf2-ab7c-8a091ebe7711" internal_id="203">
+        <cell column="nom">Sarah Mitchell</cell>
+        <cell column="email">sarah.mitchell@tourgabon.example</cell>
+        <cell column="mots_de_passe">$2b$12$hrRyxvDGxNYKlY./X6gb0.hPEf26tREtW7z.BL.wkXjZO69i9OVM6</cell>
+        <cell column="type">Étranger</cell>
+        <cell column="langue_preference">en</cell>
+      </row>
+      <row uuid="039ea5f3-25e8-4f66-8a71-70374199c1ce" internal_id="204">
+        <cell column="nom">Daniel Okoro</cell>
+        <cell column="email">daniel.okoro@tourgabon.example</cell>
+        <cell column="mots_de_passe">$2b$12$hrRyxvDGxNYKlY./X6gb0.hPEf26tREtW7z.BL.wkXjZO69i9OVM6</cell>
+        <cell column="type">Étranger</cell>
+        <cell column="langue_preference">en</cell>
+      </row>
+      <row uuid="ce0be448-9249-4ba8-a21e-143817953f54" internal_id="205">
+        <cell column="nom">Léa Moukagni</cell>
+        <cell column="email">lea.moukagni@tourgabon.example</cell>
+        <cell column="mots_de_passe">$2b$12$hrRyxvDGxNYKlY./X6gb0.hPEf26tREtW7z.BL.wkXjZO69i9OVM6</cell>
+        <cell column="type">Local</cell>
+        <cell column="langue_preference">fr</cell>
+      </row>
+      <row uuid="5048b7fa-71f7-431f-aca2-6360fbf88863" internal_id="333">
+        <cell column="id_utilisateur">1</cell>
+        <cell column="nom">Jean-Pierre Nguema Obame</cell>
+        <cell column="email">verif_1796035694612@tourgabon.ga</cell>
+        <cell column="mots_de_passe">$2b$10$Rw9rEsk2KI4sUoXSbTVjvOPT5yE.0IAqyfkbsim2DSMbgnIO8yOHS</cell>
+        <cell column="type">Local</cell>
+        <cell column="langue_preference">en</cell>
+      </row>
+      <row uuid="9783c73e-c665-439a-aa97-a9408c33a2f2" internal_id="334">
+        <cell column="id_utilisateur">2</cell>
+        <cell column="nom">MIRANDA Alex</cell>
+        <cell column="email">alex@gmail.com</cell>
+        <cell column="mots_de_passe">$2b$10$wVoCgPxoTgE7qdxbHizuLOCjBy8yPqeJlZXkNp6NKwWSswvnep48u</cell>
+        <cell column="type">Étranger</cell>
+        <cell column="langue_preference">en</cell>
+      </row>
+    </rows>
+  </table>
+  <table name="Sites_Touristiques" uuid="89aa13f9-ad40-42a9-9e4c-e4a211da9e69" description="" comment="" protected="false" archived="false" status="ACTIVE" internal_id="206">
+    <columns>
+      <column name="id_site" type="INT" length="-" nullable="false" primary_key="true" foreign_key="false" unique="false" auto_increment="true" index="false" uuid="bcd9f015-5119-4b96-b80c-b72f66112eb9" status="ACTIVE" internal_id="207" on_delete="NO ACTION" on_update="NO ACTION"/>
+      <column name="latitude" type="DECIMAL" length="-" nullable="false" primary_key="false" foreign_key="false" unique="false" auto_increment="false" index="false" uuid="57579b10-2242-4816-913b-27c98cc46109" status="ACTIVE" internal_id="208" on_delete="NO ACTION" on_update="NO ACTION"/>
+      <column name="longitude" type="DECIMAL" length="-" nullable="false" primary_key="false" foreign_key="false" unique="false" auto_increment="false" index="false" uuid="dc902f6b-3985-4b6b-8227-73db3fcbf67b" status="ACTIVE" internal_id="209" on_delete="NO ACTION" on_update="NO ACTION"/>
+      <column name="url_photos" type="TEXT" length="-" nullable="true" primary_key="false" foreign_key="false" unique="false" auto_increment="false" index="false" uuid="c27347d7-ea25-47c9-aba9-1079fb25ac41" status="ACTIVE" internal_id="210" on_delete="NO ACTION" on_update="NO ACTION"/>
+      <column name="categorie" type="VARCHAR" length="50" nullable="true" primary_key="false" foreign_key="false" unique="false" auto_increment="false" index="false" uuid="21c75edd-3aef-4085-911d-ddf96cfaa1ad" status="ACTIVE" internal_id="211" on_delete="NO ACTION" on_update="NO ACTION"/>
+    </columns>
+    <rows>
+      <row uuid="34441132-c82b-4e1b-b3c2-6bff2ca791a5" internal_id="212">
+        <cell column="latitude">-2.25</cell>
+        <cell column="longitude">9.6167</cell>
+        <cell column="url_photos">https://commons.wikimedia.org/w/index.php?title=Special:FilePath/Loango_National_Park.jpg&amp;width=800</cell>
+        <cell column="categorie">Nature</cell>
+      </row>
+      <row uuid="8e6597fd-3e66-4e48-9bdc-fe69e4bc663c" internal_id="213">
+        <cell column="latitude">-0.5</cell>
+        <cell column="longitude">11.5</cell>
+        <cell column="url_photos">https://commons.wikimedia.org/w/index.php?title=Special:FilePath/La-lop%C3%A9-gabon.jpg&amp;width=800</cell>
+        <cell column="categorie">Nature</cell>
+      </row>
+      <row uuid="c0b7bde4-d750-47ef-9a2c-5b5a6be4a6fa" internal_id="214">
+        <cell column="latitude">0.58</cell>
+        <cell column="longitude">12.5</cell>
+        <cell column="url_photos">https://commons.wikimedia.org/w/index.php?title=Special:FilePath/DIGITAL_CROSSING_-_KONGOU_03.jpg&amp;width=800</cell>
+        <cell column="categorie">Nature</cell>
+      </row>
+      <row uuid="51cc48b7-ed96-40da-8e15-3b4f1992f783" internal_id="215">
+        <cell column="latitude">-2.9</cell>
+        <cell column="longitude">10.55</cell>
+        <cell column="url_photos">https://commons.wikimedia.org/w/index.php?title=Special:FilePath/Corythaeola_christata_Parc_national_Moukalaba-Doudou.jpg&amp;width=800</cell>
+        <cell column="categorie">Nature</cell>
+      </row>
+      <row uuid="94bc70ff-37fe-413d-86bc-76b290f73e37" internal_id="216">
+        <cell column="latitude">-3.43</cell>
+        <cell column="longitude">10.65</cell>
+        <cell column="url_photos">https://commons.wikimedia.org/w/index.php?title=Special:FilePath/Mayumba_remorqueur_lagune.jpg&amp;width=800</cell>
+        <cell column="categorie">Nature</cell>
+      </row>
+      <row uuid="8b87b1c6-d3cc-4f84-946e-d8ff3ac93a98" internal_id="217">
+        <cell column="latitude">0.1</cell>
+        <cell column="longitude">9.35</cell>
+        <cell column="url_photos">https://commons.wikimedia.org/w/index.php?title=Special:FilePath/Parc_national_de_Pongara.jpg&amp;width=800</cell>
+        <cell column="categorie">Nature</cell>
+      </row>
+      <row uuid="88f5d41e-fa6c-47da-b8e6-8a667f9f88b7" internal_id="218">
+        <cell column="latitude">0.45</cell>
+        <cell column="longitude">10.3</cell>
+        <cell column="url_photos">https://commons.wikimedia.org/w/index.php?title=Special:FilePath/Vue_de_Monts_de_Cristal.jpg&amp;width=800</cell>
+        <cell column="categorie">Nature</cell>
+      </row>
+      <row uuid="d999c670-4ce5-4d8b-b323-edacc781ad5e" internal_id="219">
+        <cell column="latitude">1.5</cell>
+        <cell column="longitude">12.8</cell>
+        <cell column="url_photos">https://commons.wikimedia.org/w/index.php?title=Special:FilePath/Rain_forest_gabon.jpg&amp;width=800</cell>
+        <cell column="categorie">Nature</cell>
+      </row>
+      <row uuid="428cf8bb-23e6-4a65-8d4d-71bd7266ac83" internal_id="220">
+        <cell column="latitude">0.6667</cell>
+        <cell column="longitude">9.5333</cell>
+        <cell column="url_photos">https://commons.wikimedia.org/w/index.php?title=Special:FilePath/Visite_de_l%27Arboretum_d%27Akanda_5.jpg&amp;width=800</cell>
+        <cell column="categorie">Nature</cell>
+      </row>
+      <row uuid="ac0e9fa5-c707-48e5-85fc-a09b73dfbd0e" internal_id="221">
+        <cell column="latitude">-0.7</cell>
+        <cell column="longitude">10.23</cell>
+        <cell column="url_photos">https://commons.wikimedia.org/w/index.php?title=Special:FilePath/Albert_Schweitzer%27s_Pharmacy_45569770834.jpg&amp;width=800</cell>
+        <cell column="categorie">Culture</cell>
+      </row>
+      <row uuid="1c2736eb-8700-4618-8e95-2b783383f434" internal_id="222">
+        <cell column="latitude">0.39</cell>
+        <cell column="longitude">9.45</cell>
+        <cell column="url_photos">https://commons.wikimedia.org/w/index.php?title=Special:FilePath/Vue_sur_l%27entr%C3%A9e_du_mus%C3%A9e_national_des_arts_et_traditions_du_Gabon.jpg&amp;width=800</cell>
+        <cell column="categorie">Culture</cell>
+      </row>
+      <row uuid="1a1380ce-e26e-4276-8368-5980882fa9cc" internal_id="223">
+        <cell column="latitude">0.4116</cell>
+        <cell column="longitude">9.45</cell>
+        <cell column="url_photos">https://commons.wikimedia.org/w/index.php?title=Special:FilePath/Lbv-StMichel-de-NKembo.jpg&amp;width=800</cell>
+        <cell column="categorie">Culture</cell>
+      </row>
+      <row uuid="354fbded-375e-4553-9711-09c2974cf4e4" internal_id="224">
+        <cell column="latitude">0.4005</cell>
+        <cell column="longitude">9.4528</cell>
+        <cell column="url_photos">https://commons.wikimedia.org/w/index.php?title=Special:FilePath/March%C3%A9_de_Mont_Bouet.jpg&amp;width=800</cell>
+        <cell column="categorie">Culture</cell>
+      </row>
+      <row uuid="93f1a5eb-2f9e-4f3b-a3ee-8599fa401cce" internal_id="225">
+        <cell column="latitude">0.39</cell>
+        <cell column="longitude">9.44</cell>
+        <cell column="url_photos">https://commons.wikimedia.org/w/index.php?title=Special:FilePath/The_Flame_of_Peace_sculpture_on_the_Omar_Bongo_Triumphal_Boulevard_-_2023.jpg&amp;width=800</cell>
+        <cell column="categorie">Culture</cell>
+      </row>
+      <row uuid="c46bd3d8-fb4f-413d-975c-ee5e30f0aa1a" internal_id="226">
+        <cell column="latitude">0.6</cell>
+        <cell column="longitude">9.35</cell>
+        <cell column="url_photos">https://commons.wikimedia.org/w/index.php?title=Special:FilePath/Beau_paysage_du_Gabon.jpg&amp;width=800</cell>
+        <cell column="categorie">Plage</cell>
+      </row>
+      <row uuid="3f91785c-2f2b-4e43-9e85-76f56ead9274" internal_id="227">
+        <cell column="latitude">-1.57</cell>
+        <cell column="longitude">9.26</cell>
+        <cell column="url_photos">https://commons.wikimedia.org/w/index.php?title=Special:FilePath/Cap_Lopez-La_Mission_Ste-Anne_au_Fernan_Vaz.jpg&amp;width=800</cell>
+        <cell column="categorie">Nature</cell>
+      </row>
+      <row uuid="776aa597-775f-4d0b-95b1-4ade34b43388" internal_id="228">
+        <cell column="latitude">-0.62</cell>
+        <cell column="longitude">8.71</cell>
+        <cell column="url_photos">https://commons.wikimedia.org/w/index.php?title=Special:FilePath/Satellite_photo_of_the_area_around_Port-Gentil.png&amp;width=800</cell>
+        <cell column="categorie">Plage</cell>
+      </row>
+      <row uuid="a93cb33e-1afc-4520-ad21-d4ca0742b884" internal_id="229">
+        <cell column="latitude">0.35</cell>
+        <cell column="longitude">9.3167</cell>
+        <cell column="url_photos">https://commons.wikimedia.org/w/index.php?title=Special:FilePath/Point_Denis_2.JPG&amp;width=800</cell>
+        <cell column="categorie">Plage</cell>
+      </row>
+    </rows>
+  </table>
+  <table name="Traductions_Sites" uuid="d7e40083-c9aa-4c01-9c37-f85428f6b99a" description="" comment="" protected="false" archived="false" status="ACTIVE" internal_id="230">
+    <columns>
+      <column name="id_traduction" type="INT" length="-" nullable="false" primary_key="true" foreign_key="false" unique="false" auto_increment="true" index="false" uuid="bc7053ae-4789-401a-bc59-e8ef8fd34a0c" status="ACTIVE" internal_id="231" on_delete="NO ACTION" on_update="NO ACTION"/>
+      <column name="id_site" type="INT" length="-" nullable="false" primary_key="false" foreign_key="false" unique="false" auto_increment="false" index="false" uuid="fe64a97b-ab5b-47ac-8659-d923d8593e9f" status="ACTIVE" internal_id="232" on_delete="NO ACTION" on_update="NO ACTION"/>
+      <column name="code_langue" type="VARCHAR" length="20" nullable="false" primary_key="false" foreign_key="false" unique="false" auto_increment="false" index="false" uuid="4229a15e-b67a-4215-a070-9f7d5c0263d2" status="ACTIVE" internal_id="233" on_delete="NO ACTION" on_update="NO ACTION"/>
+      <column name="nom" type="VARCHAR" length="150" nullable="false" primary_key="false" foreign_key="false" unique="false" auto_increment="false" index="false" uuid="b84a0521-abb0-4029-8524-f5dc3d872f47" status="ACTIVE" internal_id="234" on_delete="NO ACTION" on_update="NO ACTION"/>
+      <column name="description" type="TEXT" length="-" nullable="true" primary_key="false" foreign_key="false" unique="false" auto_increment="false" index="false" uuid="8f7d6bc4-c103-4787-9190-15bdd687ea5d" status="ACTIVE" internal_id="235" on_delete="NO ACTION" on_update="NO ACTION"/>
+    </columns>
+    <rows>
+      <row uuid="1935b5fb-adb4-45f6-9e24-26fd8acd3da9" internal_id="236">
+        <cell column="id_site">1</cell>
+        <cell column="code_langue">fr</cell>
+        <cell column="nom">Parc national de Loango</cell>
+        <cell column="description">Situé sur la côte atlantique, dans la province de l'Ogooué-Maritime Gamba, Loango est célèbre pour ses paysages mêlant plages, lagunes, savanes et forêt. On y observe des éléphants de forêt, des buffles, des hippopotames, des gorilles et, de juillet à septembre, des baleines à bosse au large.</cell>
+      </row>
+      <row uuid="23691349-95ef-4cea-b793-5c72ba367ca9" internal_id="237">
+        <cell column="id_site">1</cell>
+        <cell column="code_langue">en</cell>
+        <cell column="nom">Loango National Park</cell>
+        <cell column="description">Located on the Atlantic coast in Ogooué-Maritime province Gamba, Loango is famous for its mix of beaches, lagoons, savannah and forest. Visitors can see forest elephants, buffalo, hippos, gorillas and, from July to September, humpback whales offshore.</cell>
+      </row>
+      <row uuid="28d83289-30d4-4b81-af4a-8a974da742dc" internal_id="238">
+        <cell column="id_site">2</cell>
+        <cell column="code_langue">fr</cell>
+        <cell column="nom">Parc national de la Lopé</cell>
+        <cell column="description">Situé dans la province de l'Ogooué-Ivindo, ce parc est inscrit au patrimoine mondial de l'UNESCO 2007 pour son écosystème de forêt-savane et ses sites archéologiques. Il abrite l'une des plus grandes concentrations de mandrills au monde.</cell>
+      </row>
+      <row uuid="8982125a-5ab3-4ff2-97d3-dced845ed388" internal_id="239">
+        <cell column="id_site">2</cell>
+        <cell column="code_langue">en</cell>
+        <cell column="nom">Lopé National Park</cell>
+        <cell column="description">Located in Ogooué-Ivindo province, this park was listed as a UNESCO World Heritage Site in 2007 for its forest-savannah ecosystem and archaeological sites. It is home to one of the largest mandrill populations in the world.</cell>
+      </row>
+      <row uuid="dde8480b-a62c-42fe-b52c-9ce8b4cf45d8" internal_id="240">
+        <cell column="id_site">3</cell>
+        <cell column="code_langue">fr</cell>
+        <cell column="nom">Parc national d'Ivindo et chutes de Kongou</cell>
+        <cell column="description">Parc de forêt dense du nord-est du Gabon, inscrit au patrimoine mondial de l'UNESCO en 2021. Il est connu pour les chutes de Kongou, parmi les plus impressionnantes d'Afrique centrale, et pour ses clairières baïs fréquentées par les éléphants et les gorilles.</cell>
+      </row>
+      <row uuid="7b267dd4-4709-4fb9-88e4-2f1b32ebbb0b" internal_id="241">
+        <cell column="id_site">3</cell>
+        <cell column="code_langue">en</cell>
+        <cell column="nom">Ivindo National Park and Kongou Falls</cell>
+        <cell column="description">A dense-forest park in north-eastern Gabon, listed as a UNESCO World Heritage Site in 2021. It is known for the Kongou Falls, among the most impressive in Central Africa, and for its forest clearings bais visited by elephants and gorillas.</cell>
+      </row>
+      <row uuid="98c33c5b-a32e-46f1-80c4-c27ffabd4808" internal_id="242">
+        <cell column="id_site">4</cell>
+        <cell column="code_langue">fr</cell>
+        <cell column="nom">Parc national de Moukalaba-Doudou</cell>
+        <cell column="description">Situé dans le sud-ouest du pays province de la Nyanga, ce parc de forêt et de savane est réputé pour ses gorilles des plaines de l'Ouest et ses chimpanzés. C'est une destination pour les amateurs de randonnée et d'observation de la faune.</cell>
+      </row>
+      <row uuid="836ff288-4c77-4a2b-a713-b806da2e8165" internal_id="243">
+        <cell column="id_site">4</cell>
+        <cell column="code_langue">en</cell>
+        <cell column="nom">Moukalaba-Doudou National Park</cell>
+        <cell column="description">Located in south-western Gabon Nyanga province, this forest and savannah park is known for its western lowland gorillas and chimpanzees. It is a destination for hiking and wildlife watching.</cell>
+      </row>
+      <row uuid="3f9df03a-196d-4fb1-ad64-eb20c04a047f" internal_id="244">
+        <cell column="id_site">5</cell>
+        <cell column="code_langue">fr</cell>
+        <cell column="nom">Parc national de Mayumba</cell>
+        <cell column="description">Parc côtier et marin du sud du Gabon, célèbre pour la ponte des tortues luth et pour l'observation des baleines à bosse en saison. Ses longues plages sauvages bordent l'océan Atlantique.</cell>
+      </row>
+      <row uuid="f5b5145e-a05b-4b4f-a804-0a8cea8c37d9" internal_id="245">
+        <cell column="id_site">5</cell>
+        <cell column="code_langue">en</cell>
+        <cell column="nom">Mayumba National Park</cell>
+        <cell column="description">A coastal and marine park in southern Gabon, famous for leatherback turtle nesting and for seasonal humpback whale watching. Its long wild beaches line the Atlantic Ocean.</cell>
+      </row>
+      <row uuid="96c0dc77-ca59-4a2f-b4e9-5d4e267dc7e4" internal_id="246">
+        <cell column="id_site">6</cell>
+        <cell column="code_langue">fr</cell>
+        <cell column="nom">Parc national de Pongara</cell>
+        <cell column="description">Situé à proximité de Libreville, sur l'estuaire du Komo, le parc de Pongara protège plages, mangroves et forêt côtière. C'est un site majeur de ponte des tortues luth, de novembre à février environ.</cell>
+      </row>
+      <row uuid="f3df40fc-4099-4ebd-b5f0-46c9df2bbce1" internal_id="247">
+        <cell column="id_site">6</cell>
+        <cell column="code_langue">en</cell>
+        <cell column="nom">Pongara National Park</cell>
+        <cell column="description">Located near Libreville on the Komo estuary, Pongara National Park protects beaches, mangroves and coastal forest. It is a major leatherback turtle nesting site, roughly from November to February.</cell>
+      </row>
+      <row uuid="460f018b-f038-4efa-a437-7343a594b077" internal_id="248">
+        <cell column="id_site">7</cell>
+        <cell column="code_langue">fr</cell>
+        <cell column="nom">Parc national des Monts de Cristal</cell>
+        <cell column="description">Massif forestier du nord-ouest du Gabon, à environ une heure et demie de Libreville, riche en cascades, en rivières et en biodiversité. Il offre des sentiers de randonnée et une grande variété d'oiseaux et de primates.</cell>
+      </row>
+      <row uuid="6a8ed793-29d2-4811-bcc7-9bb9c89178a2" internal_id="249">
+        <cell column="id_site">7</cell>
+        <cell column="code_langue">en</cell>
+        <cell column="nom">Monts de Cristal National Park</cell>
+        <cell column="description">A forested mountain range in north-western Gabon, around an hour and a half from Libreville, rich in waterfalls, rivers and biodiversity. It offers hiking trails and a wide variety of birds and primates.</cell>
+      </row>
+      <row uuid="2d6555e3-6e5d-441e-bba6-10a46efb2640" internal_id="250">
+        <cell column="id_site">8</cell>
+        <cell column="code_langue">fr</cell>
+        <cell column="nom">Parc national de Minkébé</cell>
+        <cell column="description">L'un des parcs les plus vastes et les plus isolés du Gabon, dans l'extrême nord-est. Cette forêt primaire protège notamment des éléphants de forêt et d'autres espèces rares. L'accès y est difficile et réservé aux expéditions bien préparées.</cell>
+      </row>
+      <row uuid="de34282c-305b-474e-8973-cea92f95f11c" internal_id="251">
+        <cell column="id_site">8</cell>
+        <cell column="code_langue">en</cell>
+        <cell column="nom">Minkébé National Park</cell>
+        <cell column="description">One of Gabon's largest and most remote parks, in the far north-east. This primary forest protects forest elephants and other rare species. Access is difficult and reserved for well-prepared expeditions.</cell>
+      </row>
+      <row uuid="ffd0c617-94fb-4c45-a107-2ec5b50703c5" internal_id="252">
+        <cell column="id_site">9</cell>
+        <cell column="code_langue">fr</cell>
+        <cell column="nom">Parc national d'Akanda</cell>
+        <cell column="description">Situé au nord de Libreville, ce parc protège des mangroves et des vasières de la baie de Corisco, essentielles pour les oiseaux migrateurs. Il est reconnu comme zone humide d'importance internationale Ramsar.</cell>
+      </row>
+      <row uuid="b140e88c-60bd-40da-960e-bcf53c39dfa7" internal_id="253">
+        <cell column="id_site">9</cell>
+        <cell column="code_langue">en</cell>
+        <cell column="nom">Akanda National Park</cell>
+        <cell column="description">Located north of Libreville, this park protects mangroves and mudflats of Corisco Bay, essential for migratory birds. It is recognised as a wetland of international importance Ramsar site.</cell>
+      </row>
+      <row uuid="a5f28fb0-572b-468c-8ced-de32488034a2" internal_id="254">
+        <cell column="id_site">10</cell>
+        <cell column="code_langue">fr</cell>
+        <cell column="nom">Hôpital Albert Schweitzer de Lambaréné</cell>
+        <cell column="description">Fondé en 1913 par le docteur Albert Schweitzer sur les rives de l'Ogooué, l'hôpital de Lambaréné est un lieu d'histoire de la médecine en Afrique. Un musée permet de découvrir la vie et l'oeuvre du docteur.</cell>
+      </row>
+      <row uuid="fc509c22-13b8-4490-839c-2ebe90dedc8b" internal_id="255">
+        <cell column="id_site">10</cell>
+        <cell column="code_langue">en</cell>
+        <cell column="nom">Albert Schweitzer Hospital in Lambaréné</cell>
+        <cell column="description">Founded in 1913 by Dr Albert Schweitzer on the banks of the Ogooué River, the Lambaréné hospital is a landmark in the history of medicine in Africa. A museum presents the life and work of the doctor.</cell>
+      </row>
+      <row uuid="775ff9c8-8b2c-4b42-8739-e0bc1c10e73d" internal_id="256">
+        <cell column="id_site">11</cell>
+        <cell column="code_langue">fr</cell>
+        <cell column="nom">Musée national des Arts et Traditions du Gabon</cell>
+        <cell column="description">Situé à Libreville, ce musée présente des objets d'art et de tradition des différents peuples du Gabon, dont des masques et des statues rituelles. C'est une bonne introduction à la diversité culturelle du pays.</cell>
+      </row>
+      <row uuid="d00a864e-95a7-4d1f-9b98-7abbd6f70a42" internal_id="257">
+        <cell column="id_site">11</cell>
+        <cell column="code_langue">en</cell>
+        <cell column="nom">National Museum of Arts and Traditions of Gabon</cell>
+        <cell column="description">Located in Libreville, this museum displays art and traditional objects from the many peoples of Gabon, including masks and ritual statues. It is a good introduction to the country's cultural diversity.</cell>
+      </row>
+      <row uuid="0ce219db-6d2e-44c2-91c8-1d5a0c29fe8b" internal_id="258">
+        <cell column="id_site">12</cell>
+        <cell column="code_langue">fr</cell>
+        <cell column="nom">Église Saint-Michel de Nkembo</cell>
+        <cell column="description">Église catholique du quartier de Nkembo à Libreville, remarquable par son architecture et ses décors en bois. Elle est l'un des édifices religieux les plus visités de la capitale.</cell>
+      </row>
+      <row uuid="0fcb1813-f1af-433f-9052-dc363c870f19" internal_id="259">
+        <cell column="id_site">12</cell>
+        <cell column="code_langue">en</cell>
+        <cell column="nom">Saint-Michel de Nkembo Church</cell>
+        <cell column="description">A Catholic church in the Nkembo district of Libreville, notable for its architecture and wooden decoration. It is one of the most visited religious buildings in the capital.</cell>
+      </row>
+      <row uuid="ceee5fb9-75c3-417d-8a09-62266dcde35d" internal_id="260">
+        <cell column="id_site">13</cell>
+        <cell column="code_langue">fr</cell>
+        <cell column="nom">Marché de Mont-Bouët</cell>
+        <cell column="description">Le plus grand marché de Libreville, où l'on trouve produits frais, épices, tissus, artisanat et objets du quotidien. C'est un lieu vivant pour découvrir la vie locale et la cuisine gabonaise.</cell>
+      </row>
+      <row uuid="94ac8a8c-2f8d-4943-b976-0ed469ab1d9e" internal_id="261">
+        <cell column="id_site">13</cell>
+        <cell column="code_langue">en</cell>
+        <cell column="nom">Mont-Bouët Market</cell>
+        <cell column="description">The largest market in Libreville, offering fresh produce, spices, fabrics, crafts and everyday goods. It is a lively place to discover local life and Gabonese cuisine.</cell>
+      </row>
+      <row uuid="a1e470de-1a18-4705-8ab3-a55924b35a24" internal_id="262">
+        <cell column="id_site">14</cell>
+        <cell column="code_langue">fr</cell>
+        <cell column="nom">Boulevard Triomphal Omar Bongo</cell>
+        <cell column="description">Grande avenue du front de mer de Libreville, bordée par l'océan et plusieurs bâtiments institutionnels. Elle sert de cadre aux grandes cérémonies nationales, comme les célébrations de la fête de l'indépendance.</cell>
+      </row>
+      <row uuid="b5c3b832-7913-450c-bc15-d8d116c6bca7" internal_id="263">
+        <cell column="id_site">14</cell>
+        <cell column="code_langue">en</cell>
+        <cell column="nom">Boulevard Triomphal Omar Bongo</cell>
+        <cell column="description">A major seafront avenue in Libreville, bordered by the ocean and several institutional buildings. It hosts large national ceremonies, such as independence day celebrations.</cell>
+      </row>
+      <row uuid="6301efe5-254f-4501-90c1-1aabf5adca16" internal_id="264">
+        <cell column="id_site">15</cell>
+        <cell column="code_langue">fr</cell>
+        <cell column="nom">Cap Estérias</cell>
+        <cell column="description">Station balnéaire au nord de Libreville, appréciée des habitants le week-end pour ses plages de sable et ses restaurants de poisson et de fruits de mer.</cell>
+      </row>
+      <row uuid="9e109bd1-2523-4b8e-a956-7d9d61cb1150" internal_id="265">
+        <cell column="id_site">15</cell>
+        <cell column="code_langue">en</cell>
+        <cell column="nom">Cap Estérias</cell>
+        <cell column="description">A seaside resort north of Libreville, popular with locals at weekends for its sandy beaches and its fish and seafood restaurants.</cell>
+      </row>
+      <row uuid="a7df8208-6cc2-4ffd-bbfb-55687cc87fe8" internal_id="266">
+        <cell column="id_site">16</cell>
+        <cell column="code_langue">fr</cell>
+        <cell column="nom">Lagune Fernan-Vaz Omboué</cell>
+        <cell column="description">Vaste lagune de la province de l'Ogooué-Maritime, entre l'océan et la forêt, accessible depuis Omboué. Elle permet des excursions en pirogue, l'observation de la nature et la découverte de la vie des villages de pêcheurs.</cell>
+      </row>
+      <row uuid="200ab570-ace4-46fe-a0ca-32b5a5fea839" internal_id="267">
+        <cell column="id_site">16</cell>
+        <cell column="code_langue">en</cell>
+        <cell column="nom">Fernan-Vaz Lagoon Omboué</cell>
+        <cell column="description">A large lagoon in Ogooué-Maritime province, between the ocean and the forest, reached from Omboué. It offers canoe trips, nature watching and visits to fishing villages.</cell>
+      </row>
+      <row uuid="f208c2df-7129-4448-8795-ac5fd9217dfe" internal_id="268">
+        <cell column="id_site">17</cell>
+        <cell column="code_langue">fr</cell>
+        <cell column="nom">Cap Lopez Port-Gentil</cell>
+        <cell column="description">Pointe nord de la presqu'île de Port-Gentil, capitale économique du Gabon, appréciée pour ses plages et son ambiance maritime. C'est un point de départ pour découvrir la côte et le delta.</cell>
+      </row>
+      <row uuid="61d8c2aa-062b-49f1-b448-ac13698ea2de" internal_id="269">
+        <cell column="id_site">17</cell>
+        <cell column="code_langue">en</cell>
+        <cell column="nom">Cap Lopez Port-Gentil</cell>
+        <cell column="description">The northern tip of the Port-Gentil peninsula, Gabon's economic capital, appreciated for its beaches and maritime atmosphere. It is a starting point to discover the coast and the delta.</cell>
+      </row>
+      <row uuid="44983104-17e3-4574-aaeb-ab1d5ebb9b1a" internal_id="270">
+        <cell column="id_site">18</cell>
+        <cell column="code_langue">fr</cell>
+        <cell column="nom">Pointe-Denis</cell>
+        <cell column="description">Presqu'île située en face de Libreville, sur l'estuaire du Komo, appréciée pour ses plages, ses balades en bateau et son ambiance détendue. On l'atteint depuis Libreville par bateau.</cell>
+      </row>
+      <row uuid="3b2a5116-5db0-44d0-b3ba-552230cf36e4" internal_id="271">
+        <cell column="id_site">18</cell>
+        <cell column="code_langue">en</cell>
+        <cell column="nom">Pointe-Denis</cell>
+        <cell column="description">A peninsula facing Libreville on the Komo estuary, appreciated for its beaches, boat trips and relaxed atmosphere. It is reached from Libreville by boat.</cell>
+      </row>
+    </rows>
+  </table>
+  <table name="Evenements" uuid="3c399db8-a62e-4e44-aa70-8c3a57991e38" description="" comment="" protected="false" archived="false" status="ACTIVE" internal_id="272">
+    <columns>
+      <column name="id_evenement" type="INT" length="-" nullable="false" primary_key="true" foreign_key="false" unique="false" auto_increment="true" index="false" uuid="da89fce2-df9f-4e57-a04a-79e9a169457f" status="ACTIVE" internal_id="273" on_delete="NO ACTION" on_update="NO ACTION"/>
+      <column name="id_site" type="INT" length="-" nullable="false" primary_key="false" foreign_key="false" unique="false" auto_increment="false" index="false" uuid="fa21513b-0fcf-4503-8397-e5b8643a04e4" status="ACTIVE" internal_id="274" on_delete="NO ACTION" on_update="NO ACTION"/>
+      <column name="titre" type="VARCHAR" length="150" nullable="false" primary_key="false" foreign_key="false" unique="false" auto_increment="false" index="false" uuid="cad8601b-3fcf-407d-92ba-f791ddb08d10" status="ACTIVE" internal_id="275" on_delete="NO ACTION" on_update="NO ACTION"/>
+      <column name="description" type="TEXT" length="-" nullable="false" primary_key="false" foreign_key="false" unique="false" auto_increment="false" index="false" uuid="f176b5fa-4769-4b19-9e7a-b4efea1e028c" status="ACTIVE" internal_id="276" on_delete="NO ACTION" on_update="NO ACTION"/>
+      <column name="date_debut" type="TIMESTAMP" length="-" nullable="false" primary_key="false" foreign_key="false" unique="false" auto_increment="false" index="false" uuid="58e41433-442c-4056-862e-7e7463e7456f" status="ACTIVE" internal_id="277" on_delete="NO ACTION" on_update="NO ACTION"/>
+      <column name="date_fin" type="TIMESTAMP" length="-" nullable="false" primary_key="false" foreign_key="false" unique="false" auto_increment="false" index="false" uuid="f132033f-329e-46e0-8b35-8fa1d4daf447" status="ACTIVE" internal_id="278" on_delete="NO ACTION" on_update="NO ACTION"/>
+      <column name="id_createur" type="INT" length="-" nullable="true" primary_key="false" foreign_key="false" unique="false" auto_increment="false" index="false" uuid="ebad4d41-5e13-44a1-a6ec-06c1b0dbb5f2" status="ACTIVE" internal_id="279" on_delete="NO ACTION" on_update="NO ACTION"/>
+    </columns>
+    <rows>
+      <row uuid="4d9402ea-7030-43c2-bcab-5979bb539507" internal_id="280">
+        <cell column="id_site">6</cell>
+        <cell column="titre">Saison de ponte des tortues luth à Pongara 2026-2027</cell>
+        <cell column="description">Période de ponte des tortues luth sur les plages de Pongara. Des sorties nocturnes encadrées permettent d'observer la ponte dans le respect des animaux.</cell>
+        <cell column="date_debut">2026-11-01 18:00:00</cell>
+        <cell column="date_fin">2027-02-28 23:59:00</cell>
+        <cell column="id_createur">2</cell>
+      </row>
+      <row uuid="76ed8317-24db-4fd7-9517-8cfc9bc67e51" internal_id="281">
+        <cell column="id_site">9</cell>
+        <cell column="titre">Journée mondiale des zones humides à Akanda 2026</cell>
+        <cell column="description">Journée consacrée à la découverte et à la protection des zones humides, avec une sortie d'observation des oiseaux dans les mangroves d'Akanda.</cell>
+        <cell column="date_debut">2026-02-02 08:00:00</cell>
+        <cell column="date_fin">2026-02-02 16:00:00</cell>
+        <cell column="id_createur">2</cell>
+      </row>
+      <row uuid="4f27aaa3-dafe-47d0-b975-56ce358d95a1" internal_id="282">
+        <cell column="id_site">2</cell>
+        <cell column="titre">Journée mondiale de la vie sauvage à la Lopé 2026</cell>
+        <cell column="description">Journée de sensibilisation à la protection de la faune et de la flore, avec des animations autour des mandrills et de la forêt-savane de la Lopé.</cell>
+        <cell column="date_debut">2026-03-03 08:00:00</cell>
+        <cell column="date_fin">2026-03-03 17:00:00</cell>
+        <cell column="id_createur">3</cell>
+      </row>
+      <row uuid="8dce717a-ed7f-475e-9991-a6f1289ba15b" internal_id="283">
+        <cell column="id_site">3</cell>
+        <cell column="titre">Journée du patrimoine mondial à Ivindo 2026</cell>
+        <cell column="description">Journée dédiée au patrimoine mondial de l'UNESCO, avec une présentation du parc d'Ivindo et des chutes de Kongou.</cell>
+        <cell column="date_debut">2026-04-18 08:00:00</cell>
+        <cell column="date_fin">2026-04-18 16:00:00</cell>
+        <cell column="id_createur">3</cell>
+      </row>
+      <row uuid="59e97a0b-c231-477c-99a4-1d0ab213f96c" internal_id="284">
+        <cell column="id_site">6</cell>
+        <cell column="titre">Journée mondiale des tortues à Pongara 2026</cell>
+        <cell column="description">Journée de sensibilisation à la protection des tortues marines sur les plages de Pongara, près de Libreville.</cell>
+        <cell column="date_debut">2026-05-23 09:00:00</cell>
+        <cell column="date_fin">2026-05-23 15:00:00</cell>
+        <cell column="id_createur">2</cell>
+      </row>
+      <row uuid="aa0dae54-72fe-4e1a-8af1-418965798ecf" internal_id="285">
+        <cell column="id_site">5</cell>
+        <cell column="titre">Journée mondiale des océans à Mayumba 2026</cell>
+        <cell column="description">Journée consacrée à la protection du milieu marin, avec des animations sur les tortues et les baleines dans le parc de Mayumba.</cell>
+        <cell column="date_debut">2026-06-08 09:00:00</cell>
+        <cell column="date_fin">2026-06-08 15:00:00</cell>
+        <cell column="id_createur">3</cell>
+      </row>
+      <row uuid="3c21fe09-f5db-41d5-bf7b-11319d9cfa77" internal_id="286">
+        <cell column="id_site">5</cell>
+        <cell column="titre">Saison d'observation des baleines à bosse à Mayumba 2026</cell>
+        <cell column="description">Période pendant laquelle les baleines à bosse sont observées au large de la côte sud du Gabon.</cell>
+        <cell column="date_debut">2026-07-01 06:00:00</cell>
+        <cell column="date_fin">2026-09-30 18:00:00</cell>
+        <cell column="id_createur">3</cell>
+      </row>
+      <row uuid="c8d3bf94-acd9-4483-b762-5bb97db0c8dc" internal_id="287">
+        <cell column="id_site">1</cell>
+        <cell column="titre">Journée mondiale de l'éléphant à Loango 2026</cell>
+        <cell column="description">Journée consacrée à la protection des éléphants de forêt, avec une sortie découverte sur les plages et les savanes de Loango.</cell>
+        <cell column="date_debut">2026-08-12 08:00:00</cell>
+        <cell column="date_fin">2026-08-12 17:00:00</cell>
+        <cell column="id_createur">2</cell>
+      </row>
+      <row uuid="4abfc019-3e9f-48e6-b60d-dd83fa35a9a5" internal_id="288">
+        <cell column="id_site">14</cell>
+        <cell column="titre">Célébration de la fête de l'indépendance 2026</cell>
+        <cell column="description">Célébrations de la fête nationale du 17 août, qui marque l'indépendance du Gabon obtenue en 1960, sur le front de mer de Libreville.</cell>
+        <cell column="date_debut">2026-08-17 08:00:00</cell>
+        <cell column="date_fin">2026-08-17 20:00:00</cell>
+        <cell column="id_createur">1</cell>
+      </row>
+      <row uuid="8aedb35e-71e7-459d-95a3-166e587df2b2" internal_id="289">
+        <cell column="id_site">4</cell>
+        <cell column="titre">Journée mondiale des gorilles à Moukalaba-Doudou 2026</cell>
+        <cell column="description">Journée de sensibilisation à la protection des gorilles des plaines de l'Ouest, avec une présentation du parc de Moukalaba-Doudou.</cell>
+        <cell column="date_debut">2026-09-24 08:00:00</cell>
+        <cell column="date_fin">2026-09-24 16:00:00</cell>
+        <cell column="id_createur">3</cell>
+      </row>
+      <row uuid="540c3c86-a5e4-4f97-b7b2-80104c8afd20" internal_id="290">
+        <cell column="id_site">11</cell>
+        <cell column="titre">Journée mondiale du tourisme à Libreville 2026</cell>
+        <cell column="description">Journée consacrée à la promotion du tourisme gabonais, avec des animations autour du patrimoine culturel de Libreville.</cell>
+        <cell column="date_debut">2026-09-27 09:00:00</cell>
+        <cell column="date_fin">2026-09-27 17:00:00</cell>
+        <cell column="id_createur">1</cell>
+      </row>
+      <row uuid="c6ac8e85-3d30-4c01-8886-ed69c8cf220d" internal_id="291">
+        <cell column="id_site">9</cell>
+        <cell column="titre">Journée mondiale des zones humides à Akanda 2027</cell>
+        <cell column="description">Journée consacrée à la découverte et à la protection des zones humides, avec une sortie d'observation des oiseaux dans les mangroves d'Akanda.</cell>
+        <cell column="date_debut">2027-02-02 08:00:00</cell>
+        <cell column="date_fin">2027-02-02 16:00:00</cell>
+        <cell column="id_createur">2</cell>
+      </row>
+      <row uuid="370d926c-5886-4f3c-9d71-b054c9ede82b" internal_id="292">
+        <cell column="id_site">2</cell>
+        <cell column="titre">Journée mondiale de la vie sauvage à la Lopé 2027</cell>
+        <cell column="description">Journée de sensibilisation à la protection de la faune et de la flore, avec des animations autour des mandrills et de la forêt-savane de la Lopé.</cell>
+        <cell column="date_debut">2027-03-03 08:00:00</cell>
+        <cell column="date_fin">2027-03-03 17:00:00</cell>
+        <cell column="id_createur">3</cell>
+      </row>
+      <row uuid="bc305feb-efcc-493a-bdae-94c916323adc" internal_id="293">
+        <cell column="id_site">3</cell>
+        <cell column="titre">Journée du patrimoine mondial à Ivindo 2027</cell>
+        <cell column="description">Journée dédiée au patrimoine mondial de l'UNESCO, avec une présentation du parc d'Ivindo et des chutes de Kongou.</cell>
+        <cell column="date_debut">2027-04-18 08:00:00</cell>
+        <cell column="date_fin">2027-04-18 16:00:00</cell>
+        <cell column="id_createur">3</cell>
+      </row>
+      <row uuid="0bbcc94a-ec12-463c-bc5b-a60dc9fed9d1" internal_id="294">
+        <cell column="id_site">6</cell>
+        <cell column="titre">Journée mondiale des tortues à Pongara 2027</cell>
+        <cell column="description">Journée de sensibilisation à la protection des tortues marines sur les plages de Pongara, près de Libreville.</cell>
+        <cell column="date_debut">2027-05-23 09:00:00</cell>
+        <cell column="date_fin">2027-05-23 15:00:00</cell>
+        <cell column="id_createur">2</cell>
+      </row>
+      <row uuid="2e476887-951d-4d61-bd31-8b307627fc69" internal_id="295">
+        <cell column="id_site">5</cell>
+        <cell column="titre">Journée mondiale des océans à Mayumba 2027</cell>
+        <cell column="description">Journée consacrée à la protection du milieu marin, avec des animations sur les tortues et les baleines dans le parc de Mayumba.</cell>
+        <cell column="date_debut">2027-06-08 09:00:00</cell>
+        <cell column="date_fin">2027-06-08 15:00:00</cell>
+        <cell column="id_createur">3</cell>
+      </row>
+      <row uuid="b1020c3d-10c5-4d36-bd14-f09bb72c758b" internal_id="296">
+        <cell column="id_site">5</cell>
+        <cell column="titre">Saison d'observation des baleines à bosse à Mayumba 2027</cell>
+        <cell column="description">Période pendant laquelle les baleines à bosse sont observées au large de la côte sud du Gabon.</cell>
+        <cell column="date_debut">2027-07-01 06:00:00</cell>
+        <cell column="date_fin">2027-09-30 18:00:00</cell>
+        <cell column="id_createur">3</cell>
+      </row>
+      <row uuid="b7d6662d-342f-4b46-8065-6c5b4a1a7083" internal_id="297">
+        <cell column="id_site">1</cell>
+        <cell column="titre">Journée mondiale de l'éléphant à Loango 2027</cell>
+        <cell column="description">Journée consacrée à la protection des éléphants de forêt, avec une sortie découverte sur les plages et les savanes de Loango.</cell>
+        <cell column="date_debut">2027-08-12 08:00:00</cell>
+        <cell column="date_fin">2027-08-12 17:00:00</cell>
+        <cell column="id_createur">2</cell>
+      </row>
+      <row uuid="14452207-6ebd-421d-81ff-059872c10d26" internal_id="298">
+        <cell column="id_site">14</cell>
+        <cell column="titre">Célébration de la fête de l'indépendance 2027</cell>
+        <cell column="description">Célébrations de la fête nationale du 17 août, qui marque l'indépendance du Gabon obtenue en 1960, sur le front de mer de Libreville.</cell>
+        <cell column="date_debut">2027-08-17 08:00:00</cell>
+        <cell column="date_fin">2027-08-17 20:00:00</cell>
+        <cell column="id_createur">1</cell>
+      </row>
+      <row uuid="00066bf3-1c37-4ed6-aefe-147feac65df7" internal_id="299">
+        <cell column="id_site">4</cell>
+        <cell column="titre">Journée mondiale des gorilles à Moukalaba-Doudou 2027</cell>
+        <cell column="description">Journée de sensibilisation à la protection des gorilles des plaines de l'Ouest, avec une présentation du parc de Moukalaba-Doudou.</cell>
+        <cell column="date_debut">2027-09-24 08:00:00</cell>
+        <cell column="date_fin">2027-09-24 16:00:00</cell>
+        <cell column="id_createur">3</cell>
+      </row>
+      <row uuid="032d8bbd-b756-4561-aadf-efb40b4d8694" internal_id="300">
+        <cell column="id_site">11</cell>
+        <cell column="titre">Journée mondiale du tourisme à Libreville 2027</cell>
+        <cell column="description">Journée consacrée à la promotion du tourisme gabonais, avec des animations autour du patrimoine culturel de Libreville.</cell>
+        <cell column="date_debut">2027-09-27 09:00:00</cell>
+        <cell column="date_fin">2027-09-27 17:00:00</cell>
+        <cell column="id_createur">1</cell>
+      </row>
+    </rows>
+  </table>
+  <table name="Avis" uuid="2759bac6-fa2e-46f4-9571-7642a545da3d" description="" comment="" protected="false" archived="false" status="ACTIVE" internal_id="301">
+    <columns>
+      <column name="id_avis" type="INT" length="-" nullable="false" primary_key="true" foreign_key="false" unique="false" auto_increment="true" index="false" uuid="f24ba44c-802e-4c93-bd02-15e20dbbb80f" status="ACTIVE" internal_id="302" on_delete="NO ACTION" on_update="NO ACTION"/>
+      <column name="note" type="INT" length="-" nullable="true" primary_key="false" foreign_key="false" unique="false" auto_increment="false" index="false" uuid="c83f501b-3f9a-4e6b-afac-8346af7364fa" status="ACTIVE" internal_id="303" on_delete="NO ACTION" on_update="NO ACTION"/>
+      <column name="commentaire" type="TEXT" length="-" nullable="false" primary_key="false" foreign_key="false" unique="false" auto_increment="false" index="false" uuid="e2cc4246-da75-48b1-897d-b26505129349" status="ACTIVE" internal_id="304" on_delete="NO ACTION" on_update="NO ACTION"/>
+      <column name="date_publication" type="TIMESTAMP" length="-" nullable="false" primary_key="false" foreign_key="false" unique="false" auto_increment="false" index="false" uuid="d2df5cb0-6257-4b03-b8d7-6972bf39fc3b" status="ACTIVE" internal_id="305" on_delete="NO ACTION" on_update="NO ACTION" default="CURRENT_TIMESTAMP"/>
+      <column name="id_utilisateur" type="INT" length="-" nullable="false" primary_key="false" foreign_key="false" unique="false" auto_increment="false" index="false" uuid="287d7dbc-7f41-410e-8794-c3ccf8bf98f2" status="ACTIVE" internal_id="306" on_delete="NO ACTION" on_update="NO ACTION"/>
+      <column name="id_site" type="INT" length="-" nullable="true" primary_key="false" foreign_key="false" unique="false" auto_increment="false" index="false" uuid="75462d19-8f18-46cd-a8c9-83c26f439e5a" status="ACTIVE" internal_id="307" on_delete="NO ACTION" on_update="NO ACTION"/>
+      <column name="id_evenement" type="INT" length="-" nullable="true" primary_key="false" foreign_key="false" unique="false" auto_increment="false" index="false" uuid="7028b336-7877-4e5c-9886-1d3fabc7d013" status="ACTIVE" internal_id="308" on_delete="NO ACTION" on_update="NO ACTION"/>
+    </columns>
+    <rows>
+      <row uuid="f204b23e-0bec-4d74-a40c-c81842777cc9" internal_id="309">
+        <cell column="note">5</cell>
+        <cell column="commentaire">Un moment inoubliable : voir des éléphants sur la plage est unique. Guides très compétents.</cell>
+        <cell column="date_publication">2026-09-14 10:20:00</cell>
+        <cell column="id_utilisateur">5</cell>
+        <cell column="id_site">1</cell>
+      </row>
+      <row uuid="dcd4149b-d205-43b6-91d9-e04317bb7c97" internal_id="310">
+        <cell column="note">5</cell>
+        <cell column="commentaire">Les paysages de Loango sont magnifiques. Pensez à réserver tôt la saison des baleines.</cell>
+        <cell column="date_publication">2026-08-02 16:45:00</cell>
+        <cell column="id_utilisateur">8</cell>
+        <cell column="id_site">1</cell>
+      </row>
+      <row uuid="7203af07-71ac-41e3-9185-1cf2229365b0" internal_id="311">
+        <cell column="note">4</cell>
+        <cell column="commentaire">Très beau parc, mais les routes pour y accéder sont longues et fatigantes.</cell>
+        <cell column="date_publication">2026-07-19 09:10:00</cell>
+        <cell column="id_utilisateur">6</cell>
+        <cell column="id_site">1</cell>
+      </row>
+      <row uuid="c40a9440-588f-40ef-8e11-c89bb68c4045" internal_id="312">
+        <cell column="note">5</cell>
+        <cell column="commentaire">Les mandrills de la Lopé sont impressionnants, et la savane est très belle au lever du soleil.</cell>
+        <cell column="date_publication">2026-06-21 07:30:00</cell>
+        <cell column="id_utilisateur">4</cell>
+        <cell column="id_site">2</cell>
+      </row>
+      <row uuid="3e00fe9f-1992-4ba0-b1e5-4457fb074f23" internal_id="313">
+        <cell column="note">4</cell>
+        <cell column="commentaire">Super expérience, hébergement simple mais accueil chaleureux.</cell>
+        <cell column="date_publication">2026-06-28 18:00:00</cell>
+        <cell column="id_utilisateur">7</cell>
+        <cell column="id_site">2</cell>
+      </row>
+      <row uuid="fcae25d1-a282-472a-b05b-53749f99d5bb" internal_id="314">
+        <cell column="note">5</cell>
+        <cell column="commentaire">Les chutes de Kongou sont spectaculaires. Prévoir une bonne organisation pour y aller.</cell>
+        <cell column="date_publication">2026-05-30 12:15:00</cell>
+        <cell column="id_utilisateur">9</cell>
+        <cell column="id_site">3</cell>
+      </row>
+      <row uuid="7e8d4810-0d34-4f12-8cc5-3942e9761add" internal_id="315">
+        <cell column="note">4</cell>
+        <cell column="commentaire">Superbe parc, l'accès est difficile mais ça vaut le détour.</cell>
+        <cell column="date_publication">2026-05-17 14:40:00</cell>
+        <cell column="id_utilisateur">5</cell>
+        <cell column="id_site">3</cell>
+      </row>
+      <row uuid="3f5f1faa-98bf-492e-b311-c1de37ce872f" internal_id="316">
+        <cell column="note">4</cell>
+        <cell column="commentaire">Belle découverte de la faune du sud, un peu isolé, bien se renseigner avant de partir.</cell>
+        <cell column="date_publication">2026-04-10 11:05:00</cell>
+        <cell column="id_utilisateur">10</cell>
+        <cell column="id_site">4</cell>
+      </row>
+      <row uuid="d7a7db43-9d2e-4ddf-afa7-7e6e5679c791" internal_id="317">
+        <cell column="note">5</cell>
+        <cell column="commentaire">Nous avons vu des baleines à bosse depuis la plage. Un endroit sauvage et paisible.</cell>
+        <cell column="date_publication">2026-08-24 15:30:00</cell>
+        <cell column="id_utilisateur">8</cell>
+        <cell column="id_site">5</cell>
+      </row>
+      <row uuid="db343a82-3eeb-4534-931f-d567c352f5f3" internal_id="318">
+        <cell column="note">5</cell>
+        <cell column="commentaire">Voir une tortue luth pondre est une expérience très émouvante. Merci aux guides !</cell>
+        <cell column="date_publication">2025-12-12 21:50:00</cell>
+        <cell column="id_utilisateur">4</cell>
+        <cell column="id_site">6</cell>
+      </row>
+      <row uuid="1b3e8b82-056a-491f-978b-3ca94f22d873" internal_id="319">
+        <cell column="note">4</cell>
+        <cell column="commentaire">Facile d'accès depuis Libreville, très bonne organisation des sorties de nuit.</cell>
+        <cell column="date_publication">2026-01-08 22:10:00</cell>
+        <cell column="id_utilisateur">9</cell>
+        <cell column="id_site">6</cell>
+      </row>
+      <row uuid="283f59be-1463-4b63-9044-b5fd407b46ec" internal_id="320">
+        <cell column="note">5</cell>
+        <cell column="commentaire">Les cascades des Monts de Cristal sont superbes, on s'y sent très loin de la ville.</cell>
+        <cell column="date_publication">2026-03-14 13:25:00</cell>
+        <cell column="id_utilisateur">7</cell>
+        <cell column="id_site">7</cell>
+      </row>
+      <row uuid="9a3448f8-a6f3-4743-84ca-67aa041e7c86" internal_id="321">
+        <cell column="note">3</cell>
+        <cell column="commentaire">Beau parc mais certains sentiers sont mal indiqués.</cell>
+        <cell column="date_publication">2026-03-15 10:00:00</cell>
+        <cell column="id_utilisateur">10</cell>
+        <cell column="id_site">7</cell>
+      </row>
+      <row uuid="7dc7e2e4-f3b6-4b2b-90b1-51041b8246c2" internal_id="322">
+        <cell column="note">4</cell>
+        <cell column="commentaire">Très intéressant pour les amateurs d'oiseaux, prévoir des jumelles.</cell>
+        <cell column="date_publication">2026-02-22 08:40:00</cell>
+        <cell column="id_utilisateur">6</cell>
+        <cell column="id_site">9</cell>
+      </row>
+      <row uuid="8e3bb893-aaed-4e6f-b7e5-eff0ba59cb04" internal_id="323">
+        <cell column="note">5</cell>
+        <cell column="commentaire">Un lieu chargé d'histoire, le musée est très bien fait.</cell>
+        <cell column="date_publication">2026-04-03 11:30:00</cell>
+        <cell column="id_utilisateur">8</cell>
+        <cell column="id_site">10</cell>
+      </row>
+      <row uuid="63a2104d-f5aa-47e8-a500-2e3caf6cc24d" internal_id="324">
+        <cell column="note">4</cell>
+        <cell column="commentaire">Visite très instructive sur le docteur Schweitzer et l'histoire de la région.</cell>
+        <cell column="date_publication">2026-04-04 15:10:00</cell>
+        <cell column="id_utilisateur">5</cell>
+        <cell column="id_site">10</cell>
+      </row>
+      <row uuid="ab31de5b-d693-4757-8671-8875ce84cda8" internal_id="325">
+        <cell column="note">4</cell>
+        <cell column="commentaire">Belle collection de masques, à compléter par des explications supplémentaires en anglais.</cell>
+        <cell column="date_publication">2026-02-11 10:50:00</cell>
+        <cell column="id_utilisateur">9</cell>
+        <cell column="id_site">11</cell>
+      </row>
+      <row uuid="d05232a6-a6ac-4ffe-a036-ecdc377ed051" internal_id="326">
+        <cell column="note">4</cell>
+        <cell column="commentaire">Un marché très vivant, parfait pour goûter la cuisine locale. Attention à la foule.</cell>
+        <cell column="date_publication">2026-05-09 11:15:00</cell>
+        <cell column="id_utilisateur">4</cell>
+        <cell column="id_site">13</cell>
+      </row>
+      <row uuid="5c295292-efc7-4e41-af9c-51959ca79c1e" internal_id="327">
+        <cell column="note">4</cell>
+        <cell column="commentaire">Plage agréable et poisson frais, parfait pour le week-end.</cell>
+        <cell column="date_publication">2026-03-29 17:20:00</cell>
+        <cell column="id_utilisateur">10</cell>
+        <cell column="id_site">15</cell>
+      </row>
+      <row uuid="89cae15e-ff73-44e6-8274-e0d23e4db0da" internal_id="328">
+        <cell column="note">5</cell>
+        <cell column="commentaire">Belle journée de sensibilisation, très bien animée.</cell>
+        <cell column="date_publication">2026-02-02 17:30:00</cell>
+        <cell column="id_utilisateur">6</cell>
+        <cell column="id_evenement">2</cell>
+      </row>
+      <row uuid="c652d33f-f945-4eb1-9bd4-b77c49a6c4eb" internal_id="329">
+        <cell column="note">4</cell>
+        <cell column="commentaire">Ambiance festive pour la fête nationale, mais beaucoup de monde.</cell>
+        <cell column="date_publication">2026-08-17 21:10:00</cell>
+        <cell column="id_utilisateur">7</cell>
+        <cell column="id_evenement">9</cell>
+      </row>
+      <row uuid="d9d9204d-3e48-4732-b278-ad03696a552b" internal_id="330">
+        <cell column="note">5</cell>
+        <cell column="commentaire">Très bonne organisation de la saison de ponte, avec des guides pédagogues.</cell>
+        <cell column="date_publication">2026-11-06 22:30:00</cell>
+        <cell column="id_utilisateur">4</cell>
+        <cell column="id_evenement">1</cell>
+      </row>
+      <row uuid="fdc761e9-a8ce-4648-be30-488859adeb93" internal_id="331">
+        <cell column="note">5</cell>
+        <cell column="commentaire">Une presqu'île agréable, on y va en bateau depuis Libreville. Idéal pour une journée à la plage.</cell>
+        <cell column="date_publication">2026-06-06 16:00:00</cell>
+        <cell column="id_utilisateur">10</cell>
+        <cell column="id_site">18</cell>
+      </row>
+    </rows>
+  </table>
+</database>
