@@ -54,6 +54,11 @@ class _DiscoverViewState extends State<DiscoverView> {
   bool _showFavorites = false;
   int _selectedTabIndex = 0;
 
+  SiteController get _controller => SiteController(
+        widget.controller.catalog,
+        langue: widget.authController?.langue ?? widget.controller.langue,
+      );
+
   @override
   void initState() {
     super.initState();
@@ -73,7 +78,7 @@ class _DiscoverViewState extends State<DiscoverView> {
     });
 
     try {
-      final sites = await widget.controller.obtenirSites();
+      final sites = await _controller.obtenirSites();
       if (!mounted) return;
       setState(() {
         _sites = sites;
@@ -95,7 +100,7 @@ class _DiscoverViewState extends State<DiscoverView> {
     final sites = _showFavorites
         ? _sites.where((site) => _favorites.contains(site.id)).toList()
         : _sites;
-    return widget.controller.filtrerSites(
+    return _controller.filtrerSites(
       sites,
       recherche: _searchController.text,
       categorie: _selectedCategory,
@@ -113,7 +118,7 @@ class _DiscoverViewState extends State<DiscoverView> {
   Future<void> _ouvrirAjoutSite() async {
     final res = await showDialog<bool>(
       context: context,
-      builder: (_) => AddSiteDialog(siteController: widget.controller),
+      builder: (_) => AddSiteDialog(siteController: _controller),
     );
     if (res == true && mounted) {
       _chargerSites();
@@ -361,11 +366,13 @@ class _DiscoverViewState extends State<DiscoverView> {
                               MaterialPageRoute<void>(
                                 builder: (_) => ProfileView(
                                   authController: auth,
-                                  siteCatalog: widget.controller.catalog,
+                                  siteCatalog: _controller.catalog,
                                 ),
                               ),
                             );
-                            if (mounted) setState(() {});
+                            if (mounted) {
+                              _chargerSites();
+                            }
                           },
                           icon: Icon(
                             widget.authController?.estConnecte == true

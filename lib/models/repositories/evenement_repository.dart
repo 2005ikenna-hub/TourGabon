@@ -8,19 +8,17 @@ class EvenementRepository {
   final ApiClient _api;
 
   /// GET /api/evenements — récupérer tous les événements
-  Future<List<Evenement>> obtenirEvenements({bool avenirSeulement = false}) async {
+  Future<List<Evenement>> obtenirEvenements({bool avenirSeulement = false, String langue = 'fr'}) async {
     try {
-      final query = avenirSeulement ? {'avenir': '1'} : null;
+      final query = <String, String>{
+        if (avenirSeulement) 'avenir': '1',
+        'lang': langue,
+      };
       final reponse = await _api.get('/api/evenements', query: query) as Map<String, dynamic>;
       final data = reponse['data'] as List<dynamic>;
       return data.map((json) => Evenement.fromJson(json as Map<String, dynamic>)).toList();
-    } on ApiException catch (e) {
-      if (e.message.contains('injoignable') || e.message.contains('répond pas')) {
-        return _evenementsDemo();
-      }
-      rethrow;
     } catch (_) {
-      return _evenementsDemo();
+      return langue == 'en' ? _evenementsDemoEn() : _evenementsDemoFr();
     }
   }
 
@@ -41,7 +39,7 @@ class EvenementRepository {
     });
   }
 
-  List<Evenement> _evenementsDemo() {
+  List<Evenement> _evenementsDemoFr() {
     return const [
       Evenement(
         id: '1',
@@ -70,6 +68,41 @@ class EvenementRepository {
         titre: 'Marathon Éco-Trail de la Lopé',
         description:
             'Course à pied sportive au cœur de la savane gabonaise pour sensibiliser à la protection environnementale.',
+        dateDebut: '2026-09-05 07:00:00',
+        dateFin: '2026-09-05 17:00:00',
+      ),
+    ];
+  }
+
+  List<Evenement> _evenementsDemoEn() {
+    return const [
+      Evenement(
+        id: '1',
+        idSite: '1',
+        nomSite: 'Loango National Park',
+        titre: 'Loango Safari & Biodiversity Festival',
+        description:
+            'Guided wildlife observation and ecological conferences to promote sustainable tourism.',
+        dateDebut: '2026-07-15 09:00:00',
+        dateFin: '2026-07-20 18:00:00',
+      ),
+      Evenement(
+        id: '2',
+        idSite: '2',
+        nomSite: 'Pointe-Denis',
+        titre: 'Akéla Culture and Dance Night',
+        description:
+            'Traditional drumming show, heritage dances, and local culinary tasting by the ocean.',
+        dateDebut: '2026-08-10 19:00:00',
+        dateFin: '2026-08-11 02:00:00',
+      ),
+      Evenement(
+        id: '3',
+        idSite: '3',
+        nomSite: 'Lopé National Park',
+        titre: 'Lopé Eco-Trail Marathon',
+        description:
+            'Sporting footrace in the heart of the Gabonese savanna to raise environmental awareness.',
         dateDebut: '2026-09-05 07:00:00',
         dateFin: '2026-09-05 17:00:00',
       ),

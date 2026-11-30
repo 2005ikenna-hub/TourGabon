@@ -50,7 +50,8 @@ class _EvenementsViewState extends State<EvenementsView> {
     });
 
     try {
-      final list = await widget.evenementRepository.obtenirEvenements();
+      final langue = widget.authController?.langue ?? 'fr';
+      final list = await widget.evenementRepository.obtenirEvenements(langue: langue);
       if (!mounted) return;
       setState(() {
         _evenements = list;

@@ -4,7 +4,7 @@ import 'site_catalog.dart';
 class DemoSiteCatalog implements SiteCatalog {
   const DemoSiteCatalog();
 
-  static const _sites = [
+  static const _sitesFr = [
     SiteTouristique(
       id: '1',
       nom: 'Parc national de Loango',
@@ -174,9 +174,174 @@ class DemoSiteCatalog implements SiteCatalog {
     ),
   ];
 
+  static const _sitesEn = [
+    SiteTouristique(
+      id: '1',
+      nom: 'Loango National Park',
+      description:
+          'Between forest, lagoons, and ocean, Loango reveals the richness of '
+          'Gabonese landscapes. This visit is also an opportunity to discover '
+          'the connections between inhabitants, their environment, and knowledge '
+          'passed down through generations. While exploring this territory, '
+          'please respect local communities and the natural balances that '
+          'are part of Gabon’s heritage.',
+      latitude: -2.2500,
+      longitude: 9.6167,
+      categorie: 'Nature',
+      urlPhotos: '',
+    ),
+    SiteTouristique(
+      id: '2',
+      nom: 'Pointe-Denis',
+      description:
+          'Facing Libreville, Pointe-Denis invites you to discover life on the '
+          'Gabonese coastline, with boat crossings, beaches, and local encounters. '
+          'Take time to observe local practices and respect traditions as well '
+          'as shared spaces between residents and visitors.',
+      latitude: 0.3500,
+      longitude: 9.3167,
+      categorie: 'Plage',
+      urlPhotos: '',
+    ),
+    SiteTouristique(
+      id: '3',
+      nom: 'Lopé National Park',
+      description:
+          'Lopé brings together forests, savannas, and traces of long human '
+          'presence. This landscape invites a deeper understanding of Gabonese '
+          'heritage and the sustainable relationship between populations and '
+          'their land. The visit is meaningful when accompanied by listening, '
+          'respect for heritage sites, and consideration for neighboring communities.',
+      latitude: -0.5000,
+      longitude: 11.5000,
+      categorie: 'Nature',
+      urlPhotos: '',
+    ),
+    SiteTouristique(
+      id: '4',
+      nom: 'Lambaréné',
+      description:
+          'By the Ogooué River, Lambaréné is a city shaped by the river and '
+          'exchanges between communities in the lakes region. Discover its history '
+          'and the diversity of Gabonese cultures through stories, encounters, '
+          'and local know-how. An attentive visit lets you better appreciate '
+          'the living memory of this region.',
+      latitude: -0.7000,
+      longitude: 10.2333,
+      categorie: 'Ville',
+      urlPhotos: '',
+    ),
+    SiteTouristique(
+      id: '5',
+      nom: 'Pongara National Park',
+      description:
+          'Accessible by boat from Libreville, Pongara combines mangroves, '
+          'beaches, and coastal forest. These environments are closely linked to '
+          'the lifestyles and knowledge of coastal communities. Discover '
+          'this natural and human heritage with care: respect the places, '
+          'wildlife, and people who bring this territory to life.',
+      latitude: 0.1000,
+      longitude: 9.3500,
+      categorie: 'Nature',
+      urlPhotos: '',
+    ),
+    SiteTouristique(
+      id: '6',
+      nom: 'Cap Esterias',
+      description:
+          'North of Libreville, Cap Esterias offers a discovery of the '
+          'Gabonese coastline between beaches and coastal forest. This getaway '
+          'highlights connections between landscape, daily activities, and '
+          'local traditions. Along the way, favor respectful exchanges and '
+          'care for shared spaces.',
+      latitude: 0.6000,
+      longitude: 9.3500,
+      categorie: 'Plage',
+      urlPhotos: '',
+    ),
+    SiteTouristique(
+      id: '7',
+      nom: 'Libreville',
+      description:
+          'Capital of Gabon, Libreville stretches between the Komo estuary '
+          'and the Atlantic Ocean. Its markets, neighborhoods, and cultural sites '
+          'reflect a city shaped by encounters and traditions from across the country.',
+      latitude: 0.4162,
+      longitude: 9.4673,
+      categorie: 'Ville',
+      urlPhotos: '',
+    ),
+    SiteTouristique(
+      id: '8',
+      nom: 'Port-Gentil',
+      description:
+          'Second largest city in Gabon, Port-Gentil thrives to the rhythm of '
+          'the coastline, port, and maritime trade. Discover its neighborhoods, '
+          'beaches, and the culture of communities in Ogooué-Maritime province.',
+      latitude: -0.7193,
+      longitude: 8.7815,
+      categorie: 'Ville',
+      urlPhotos: '',
+    ),
+    SiteTouristique(
+      id: '9',
+      nom: 'Franceville',
+      description:
+          'In the southeast of the country, Franceville is a major city of '
+          'Haut-Ogooué and a gateway to the Batéké Plateau landscapes. '
+          'Its markets and daily life reflect the traditions and dynamism '
+          'of the region.',
+      latitude: -1.6333,
+      longitude: 13.5833,
+      categorie: 'Ville',
+      urlPhotos: '',
+    ),
+    SiteTouristique(
+      id: '10',
+      nom: 'Oyem',
+      description:
+          'Northern Gabon’s principal urban center, Oyem is a meeting point '
+          'to discover the know-how, markets, and traditions of northern communities.',
+      latitude: 1.5995,
+      longitude: 11.5793,
+      categorie: 'Ville',
+      urlPhotos: '',
+    ),
+    SiteTouristique(
+      id: '11',
+      nom: 'Gabonese Culture',
+      description:
+          'Discover the diversity of Gabon’s traditions through dances, ceremonies, '
+          'arts, and know-how passed between generations. These images evoke '
+          'various cultural expressions of the country: each belongs to a community '
+          'and context deserving of listening and respect.',
+      latitude: 0.4162,
+      longitude: 9.4673,
+      categorie: 'Culture',
+      urlPhotos: '',
+    ),
+    SiteTouristique(
+      id: '12',
+      nom: 'Accommodations in Gabon',
+      description:
+          'This gallery gathers images of hotels and their living spaces. '
+          'Radisson Blu and Hôtel Le Cristal are identifiable in certain photos; '
+          'other establishments are not confirmed. The map marker is indicative '
+          'and located in Libreville: verify addresses, services, and availability '
+          'directly with the hotels.',
+      latitude: 0.4162,
+      longitude: 9.4673,
+      categorie: 'Hôtel',
+      urlPhotos: '',
+    ),
+  ];
+
   @override
   Future<List<SiteTouristique>> obtenirSitesParLangue(String codeLangue) async {
-    return _sites;
+    if (codeLangue == 'en') {
+      return _sitesEn;
+    }
+    return _sitesFr;
   }
 
   @override
